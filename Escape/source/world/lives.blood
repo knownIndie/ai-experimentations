@@ -1,0 +1,30 @@
+// Course restart choices. The JS host constructs the original presentation/UI
+// records but does not choose which key or adapted trap the new life sees.
+@export("escape_start_key")
+pub fn escape_start_key(keys:[f64],x:f64)->i32 {
+ let i:u64=0
+ while i+1<keys.len() && x>keys[i]-140.0 {i+=1}
+ i.to_i32()
+}
+@export("escape_ambush_aim")
+pub fn escape_ambush_aim(floors:[f64],from:f64,to:f64,y:f64,usual:f64)->f64 {
+ let i:u64=0
+ while i+2<floors.len(){
+  if floors[i+2]==y && from>floors[i] && to<floors[i+1] {
+   if i<3 {return -9000000000.0}
+   let v=floors[i-2]+usual-42.0
+   return if v<from {from} else if v>to-84.0 {to-84.0} else {v}
+  }
+  i+=3
+ }
+ -9000000000.0
+}
+@export("escape_life_value")
+pub fn escape_life_value(op:i32,a:f64,b:f64)->f64 {
+ if op==0 {return if a!=0.0 {a} else if b.to_i32()%2!=0 {-1.0} else {1.0}}
+ if op==1 {return if a!=0.0 {-100.0} else {-1.0}}
+ if op==2 {return if a<b+40.0 {1.0} else {0.0}}
+ if op==3 {return if a==0.0 {0.0} else if b!=0.0 {2.0} else {1.0}}
+ if op==4 {return if a>b {1.0} else {0.0}}
+ 0.0
+}

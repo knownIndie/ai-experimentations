@@ -1,0 +1,59 @@
+// Ordered course physics geometry builder. The original stage consumes the
+// same collision records in exactly this order. Floor rows can be zero width.
+priv fn emit(mut o:[f64],k:u64,id:f64,l:f64,r:f64,t:f64,b:f64,one:f64) {
+    let i=2+k*6
+    o[i]=id;o[i+1]=l;o[i+2]=r;o[i+3]=t;o[i+4]=b;o[i+5]=one
+}
+// Header p: n floors, n traps, n membership, n hole pairs, n bridges,
+// n scrollbars. Fields follow: floors [from,to,y,offset,startIndex,count],
+// traps [from,to,gone,thin], ordered membership indices, holes [from,to],
+// bridges [from,to,visible], scrollbars [from,to,offset].
+@export("escape_world")
+pub fn escape_world(p:[f64],mut o:[f64])->i32 {
+    if p.len()<6 || o.len()<2 {return -1}
+    let nf=p[0].to_u64();let nt=p[1].to_u64();let nm=p[2].to_u64();let nh=p[3].to_u64();let nb=p[4].to_u64();let ns=p[5].to_u64()
+    let f:u64=6;let t=f+6*nf;let m=t+4*nt;let h=m+nm;let b=h+2*nh;let sc=b+3*nb
+    if p.len()!=sc+3*ns || (o.len()-2)/6 < nf+2*nm+nf*nh+nb+ns {return -1}
+    let i:u64=0;let k:u64=0
+    while i<nf {
+        let j=f+i*6;let from=p[j];let to=p[j+1];let y=p[j+2];let offset=p[j+3]
+        let x:f64=from+offset;let part:u64=0;let firstId=1000.0+(20*i).to_f64()
+        let a=p[j+4].to_u64();let top=a+p[j+5].to_u64()
+        if top>nm {return -1}
+        while a<top {
+            let idx=p[m+a].to_u64()
+            if idx>=nt {return -1}
+            let ti=t+4*idx;emit(mut o,k,firstId+part.to_f64(),x,p[ti],y,y+700.0,0.0);k+=1;part+=1
+            if p[ti+2]==0.0 {
+                let depth=if p[ti+3]!=0.0 {18.0} else {700.0}
+                emit(mut o,k,2000.0+idx.to_f64(),p[ti],p[ti+1],y,y+depth,0.0);k+=1
+            }
+            x=p[ti+1];a+=1
+        }
+        if y==440.0 {
+            let c:u64=0
+            while c<nh {
+                let pos=h+c*2
+                if p[pos]>=from && p[pos+1]<=to {
+                    emit(mut o,k,firstId+part.to_f64(),x,p[pos],y,y+700.0,0.0);k+=1;part+=1;x=p[pos+1]
+                }
+                c+=1
+            }
+        }
+        emit(mut o,k,firstId+part.to_f64(),x,to+offset,y,y+700.0,0.0);k+=1;i+=1
+    }
+    o[1]=k.to_f64()
+    i=0
+    while i<nb {
+        let j=b+i*3
+        if p[j+2]!=0.0 {emit(mut o,k,5000.0+i.to_f64(),p[j]-4.0,p[j+1]+4.0,440.0,458.0,1.0);k+=1}
+        i+=1
+    }
+    i=0
+    while i<ns {
+        let j=sc+i*3
+        emit(mut o,k,6000.0+i.to_f64(),p[j]+p[j+2],p[j+1]+p[j+2],406.0,424.0,1.0);k+=1;i+=1
+    }
+    o[0]=k.to_f64()
+    0
+}

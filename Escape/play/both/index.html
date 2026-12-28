@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:; form-action 'none';">
 <title>Escape · Blood Lab</title>
 <meta name="description" content="You're a small program, sent in to get rid of a malware. The mouse knows the way, for now. Play it right here, on a phone or a computer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -32,7 +33,7 @@ canvas { touch-action: none; }
 <body>
 <div id="root"></div>
 <div id="loading"><b>esc</b><div id="bar"><i></i></div><span id="says">one second</span></div>
-<script src="/ai-experimentations/Escape/experiment-hud.js" data-blood-modules="movement,stage,course,story/corruption,things,programs,traps,ambush,legacy"></script>
+<script src="/ai-experimentations/Escape/experiment-hud.js" data-blood-modules="movement,stage,course,story/corruption,things,programs,traps,ambush,legacy,shots,world,overseer"></script>
 <script src="/ai-experimentations/Escape/canvaskit.js"></script>
 <script>
 (async () => {
@@ -57,6 +58,9 @@ if(typeof globalThis.EscapeBlood?.story?.stepStory!=='function'||typeof globalTh
       {const mod=await import('/ai-experimentations/Escape/traps-adapter.js'); const start=mod.initTraps||globalThis.initTraps; if(typeof start!=='function') throw new Error('Missing traps initializer'); await start('/ai-experimentations/Escape/traps.wasm');}
       {const mod=await import('/ai-experimentations/Escape/ambush-adapter.js'); const start=mod.initAmbush||globalThis.initAmbush; if(typeof start!=='function') throw new Error('Missing ambush initializer'); await start('/ai-experimentations/Escape/ambush.wasm');}
       {const mod=await import('/ai-experimentations/Escape/legacy-adapter.js'); const start=mod.initLegacy||globalThis.initLegacy; if(typeof start!=='function') throw new Error('Missing legacy initializer'); await start('/ai-experimentations/Escape/legacy.wasm');}
+      {const mod=await import('/ai-experimentations/Escape/shots-adapter.js'); const start=mod.initShots||globalThis.initShots; if(typeof start!=='function') throw new Error('Missing shots initializer'); await start('/ai-experimentations/Escape/shots.wasm');}
+      {const mod=await import('/ai-experimentations/Escape/world-adapter.js'); const start=mod.initWorld||globalThis.initWorld; if(typeof start!=='function') throw new Error('Missing world initializer'); await start('/ai-experimentations/Escape/world.wasm');}
+      {const mod=await import('/ai-experimentations/Escape/overseer-adapter.js'); const start=mod.initEscapeOverseer||globalThis.initEscapeOverseer; if(typeof start!=='function') throw new Error('Missing overseer initializer'); await start('/ai-experimentations/Escape/overseer.wasm');}
 
     }
     says.textContent = 'opening Escape';

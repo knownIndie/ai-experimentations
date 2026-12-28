@@ -1,7 +1,7 @@
 {
   "originalRelease": "7b22e45f9759cf92964440bc78b1307ebd280ac7",
   "base": "/ai-experimentations/Escape",
-  "scope": "Blood: movement, stage, course, story/corruption, things, programs, traps, ambush, legacy; other page logic in JS, original Skia render",
+  "scope": "Blood: movement, stage, course, story/corruption, things, programs, traps, ambush, legacy, shots, world, overseer; other page logic in JS, original Skia render",
   "modules": [
     "movement",
     "stage",
@@ -11,8 +11,13 @@
     "programs",
     "traps",
     "ambush",
-    "legacy"
+    "legacy",
+    "shots",
+    "world",
+    "overseer"
   ],
+  "externalProgressSharing": false,
+  "hudSamples": "local only",
   "gameTickHz": 120,
   "routes": [
     "play/ago",

@@ -1,0 +1,397 @@
+{
+  "renderer": "Cloud headless Chromium 158.0.8127.0 / ANGLE SwiftShader on virtual AMD EPYC 9V74 Linux, viewport 960x540 at DPR1. Not phone GPU performance.",
+  "method": "Three paired comparisons, same release/scene/960x540/renderer. Alternating JS\u2192Blood, Blood\u2192JS, JS\u2192Blood. Identical recorded left/right/jump path; verify game state at warmup and sample endpoint. Fresh contexts, no HTTP compression, requests restricted to localhost. Each run warms up for 240 simulation ticks then records 1,200 ticks (10s game time at 120Hz); end frames may straddle a tick boundary. Performance HUD hidden. Does not measure live hosting or hardware input latency.",
+  "build": {
+    "originalRelease": "7b22e45f9759cf92964440bc78b1307ebd280ac7",
+    "base": "/ai-experimentations/Escape",
+    "scope": "Blood: movement, stage, course, story/corruption, things, programs, traps, ambush, legacy, shots, world, overseer; other page logic in JS, original Skia render",
+    "modules": [
+      "movement",
+      "stage",
+      "course",
+      "story/corruption",
+      "things",
+      "programs",
+      "traps",
+      "ambush",
+      "legacy",
+      "shots",
+      "world",
+      "overseer"
+    ],
+    "gameTickHz": 120,
+    "routes": [
+      "play/ago",
+      "play/both",
+      "play/copies",
+      "play/down",
+      "play/eight",
+      "play/eleven",
+      "play/five",
+      "play/four",
+      "play/his",
+      "play/hop",
+      "play/nine",
+      "play/one",
+      "play/run",
+      "play/seven",
+      "play/six",
+      "play/stuck",
+      "play/ten",
+      "play/three",
+      "play/twenty",
+      "play/two",
+      "play/up"
+    ]
+  },
+  "moduleSha256": {
+    "ambush.wasm": "e425b06b9a61d7cf37b68897f6169ed0b82478ee8e53a815bdfc3b986a84d64b",
+    "canvaskit.wasm": "11e13773783fec05d04a2f8c73b9ad46f98c33359ab680d835b7638bb3b87cde",
+    "legacy.wasm": "4ce51007f103d2da2224b931aa619b7a594b95658c4fe71530ae14ea1d0abf32",
+    "movement.wasm": "55c5041853065f0c19e2b247f47bac8670684367d442a1f452994a89f1b327c4",
+    "overseer.wasm": "757dc760bf108952e0e99b9a10c1edd662617a0104855870ea3b314841860a3e",
+    "programs.wasm": "70c352754b2a579e0e622ba8826fe0a263584d0d49cb42fdbf55dcb24f14a47d",
+    "shots.wasm": "1d10de626a58e141c1a245b3a69d68de31a4253a0ce8f399f0de6028c5c7419a",
+    "things.wasm": "b7477bcaa6a34773e0366b7499ea1954a1f766e35961acf37de9915e7edd591e",
+    "traps.wasm": "0766986f0a9814a2544b68704f934a66d88f7c50871c932986534170dc7d3473",
+    "world.wasm": "29de374b748ba033cd9786723d3b5ca32d2b630b5131b4573e1743d168aa830e"
+  },
+  "trialResults": [
+    {
+      "engine": "js",
+      "id": "one",
+      "summary": {
+        "samples": 296,
+        "ticksWithFrame": 1202,
+        "fps": 27.661868817103475,
+        "p50FrameMs": 31.59999999962747,
+        "p95FrameMs": 61,
+        "p99FrameMs": 115.60000000009313,
+        "p50SimFrameMs": 0.19999999972060323,
+        "p95SimFrameMs": 0.39999999990686774,
+        "p50DrawSubmitMs": 1.8999999999068677,
+        "meanSimMsPerTick": 0.05266222962141099,
+        "localUncompressedBytes": 15132417,
+        "firstGameplayFrameMs": 1821.3999999999069
+      },
+      "milestones": [
+        {
+          "tick": 240,
+          "x": 774.9388888888866,
+          "y": 440,
+          "save": 0,
+          "breaks": 0,
+          "state": "playing",
+          "time": 1.9999999999999953
+        },
+        {
+          "tick": 1440,
+          "x": 3209.6055555555345,
+          "y": 428.500000000005,
+          "save": 1,
+          "breaks": 0,
+          "state": "playing",
+          "time": 11.99999999999996
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "blood",
+      "id": "one",
+      "summary": {
+        "samples": 258,
+        "ticksWithFrame": 1202,
+        "fps": 22.98089992131111,
+        "p50FrameMs": 37.6999999997206,
+        "p95FrameMs": 70.60000000009313,
+        "p99FrameMs": 194.79999999981374,
+        "p50SimFrameMs": 0.20000000018626451,
+        "p95SimFrameMs": 0.7000000001862645,
+        "p50DrawSubmitMs": 2.099999999627471,
+        "meanSimMsPerTick": 0.07296173045134324,
+        "localUncompressedBytes": 15338462,
+        "firstGameplayFrameMs": 1418.5999999996275
+      },
+      "milestones": [
+        {
+          "tick": 240,
+          "x": 774.9388888888866,
+          "y": 440,
+          "save": 0,
+          "breaks": 0,
+          "state": "playing",
+          "time": 1.9999999999999953
+        },
+        {
+          "tick": 1440,
+          "x": 3209.6055555555345,
+          "y": 428.500000000005,
+          "save": 1,
+          "breaks": 0,
+          "state": "playing",
+          "time": 11.99999999999996
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "blood",
+      "id": "one",
+      "summary": {
+        "samples": 281,
+        "ticksWithFrame": 1200,
+        "fps": 26.13573782121334,
+        "p50FrameMs": 33.5,
+        "p95FrameMs": 66.79999999981374,
+        "p99FrameMs": 126.40000000037253,
+        "p50SimFrameMs": 0.20000000018626451,
+        "p95SimFrameMs": 0.6000000000931323,
+        "p50DrawSubmitMs": 1.8999999999068677,
+        "meanSimMsPerTick": 0.07274999999208376,
+        "localUncompressedBytes": 15338462,
+        "firstGameplayFrameMs": 2022.6999999997206
+      },
+      "milestones": [
+        {
+          "tick": 240,
+          "x": 774.9388888888866,
+          "y": 440,
+          "save": 0,
+          "breaks": 0,
+          "state": "playing",
+          "time": 1.9999999999999953
+        },
+        {
+          "tick": 1440,
+          "x": 3209.6055555555345,
+          "y": 428.500000000005,
+          "save": 1,
+          "breaks": 0,
+          "state": "playing",
+          "time": 11.99999999999996
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "js",
+      "id": "one",
+      "summary": {
+        "samples": 242,
+        "ticksWithFrame": 1198,
+        "fps": 21.008586496970754,
+        "p50FrameMs": 44.299999999813735,
+        "p95FrameMs": 84.3000000002794,
+        "p99FrameMs": 100.90000000037253,
+        "p50SimFrameMs": 0.20000000018626451,
+        "p95SimFrameMs": 0.7999999998137355,
+        "p50DrawSubmitMs": 2,
+        "meanSimMsPerTick": 0.05968280467484613,
+        "localUncompressedBytes": 15132417,
+        "firstGameplayFrameMs": 1320.1999999997206
+      },
+      "milestones": [
+        {
+          "tick": 240,
+          "x": 774.9388888888866,
+          "y": 440,
+          "save": 0,
+          "breaks": 0,
+          "state": "playing",
+          "time": 1.9999999999999953
+        },
+        {
+          "tick": 1440,
+          "x": 3209.6055555555345,
+          "y": 428.500000000005,
+          "save": 1,
+          "breaks": 0,
+          "state": "playing",
+          "time": 11.99999999999996
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "js",
+      "id": "one",
+      "summary": {
+        "samples": 241,
+        "ticksWithFrame": 1200,
+        "fps": 19.140740268130298,
+        "p50FrameMs": 44.700000000186265,
+        "p95FrameMs": 106.6999999997206,
+        "p99FrameMs": 230.5,
+        "p50SimFrameMs": 0.20000000018626451,
+        "p95SimFrameMs": 1.3999999999068677,
+        "p50DrawSubmitMs": 2.1999999997206032,
+        "meanSimMsPerTick": 0.18616666667279788,
+        "localUncompressedBytes": 15132417,
+        "firstGameplayFrameMs": 1687.1000000000931
+      },
+      "milestones": [
+        {
+          "tick": 240,
+          "x": 774.9388888888866,
+          "y": 440,
+          "save": 0,
+          "breaks": 0,
+          "state": "playing",
+          "time": 1.9999999999999953
+        },
+        {
+          "tick": 1440,
+          "x": 3209.6055555555345,
+          "y": 428.500000000005,
+          "save": 1,
+          "breaks": 0,
+          "state": "playing",
+          "time": 11.99999999999996
+        }
+      ],
+      "errors": []
+    },
+    {
+      "engine": "blood",
+      "id": "one",
+      "summary": {
+        "samples": 289,
+        "ticksWithFrame": 1200,
+        "fps": 25.8124652696867,
+        "p50FrameMs": 31.90000000037253,
+        "p95FrameMs": 76.20000000018626,
+        "p99FrameMs": 156.5,
+        "p50SimFrameMs": 0.20000000018626451,
+        "p95SimFrameMs": 0.7999999998137355,
+        "p50DrawSubmitMs": 1.8999999999068677,
+        "meanSimMsPerTick": 0.08549999999930151,
+        "localUncompressedBytes": 15338462,
+        "firstGameplayFrameMs": 1452.3999999999069
+      },
+      "milestones": [
+        {
+          "tick": 240,
+          "x": 774.9388888888866,
+          "y": 440,
+          "save": 0,
+          "breaks": 0,
+          "state": "playing",
+          "time": 1.9999999999999953
+        },
+        {
+          "tick": 1440,
+          "x": 3209.6055555555345,
+          "y": 428.500000000005,
+          "save": 1,
+          "breaks": 0,
+          "state": "playing",
+          "time": 11.99999999999996
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "medianOfTrials": {
+    "js": {
+      "fps": 21.008586496970754,
+      "p50FrameMs": 44.299999999813735,
+      "p95FrameMs": 84.3000000002794,
+      "p50SimFrameMs": 0.20000000018626451,
+      "p95SimFrameMs": 0.7999999998137355,
+      "meanSimMsPerTick": 0.05968280467484613,
+      "p50DrawSubmitMs": 2,
+      "firstGameplayFrameMs": 1687.1000000000931,
+      "localUncompressedBytes": 15132417
+    },
+    "blood": {
+      "fps": 25.8124652696867,
+      "p50FrameMs": 33.5,
+      "p95FrameMs": 70.60000000009313,
+      "p50SimFrameMs": 0.20000000018626451,
+      "p95SimFrameMs": 0.7000000001862645,
+      "meanSimMsPerTick": 0.07296173045134324,
+      "p50DrawSubmitMs": 1.8999999999068677,
+      "firstGameplayFrameMs": 1452.3999999999069,
+      "localUncompressedBytes": 15338462
+    }
+  },
+  "fpsRange": {
+    "js": [
+      19.140740268130298,
+      27.661868817103475
+    ],
+    "blood": [
+      22.98089992131111,
+      26.13573782121334
+    ]
+  },
+  "pairedRatios": [
+    {
+      "bloodFPS": 22.98089992131111,
+      "jsFPS": 27.661868817103475,
+      "fpsRatio": 0.830779007494313,
+      "simRatio": 0.7217787913696811
+    },
+    {
+      "bloodFPS": 26.13573782121334,
+      "jsFPS": 21.008586496970754,
+      "fpsRatio": 1.244050275585265,
+      "simRatio": 0.8203821949325151
+    },
+    {
+      "bloodFPS": 25.8124652696867,
+      "jsFPS": 19.140740268130298,
+      "fpsRatio": 1.348561492820889,
+      "simRatio": 2.177387914319518
+    }
+  ],
+  "geometricMeanPairedFPSRatio": 1.117029733461169,
+  "simulationCPURatio": 1.0883921069701055,
+  "sourceParity": {
+    "release": "7b22e45f9759cf92964440bc78b1307ebd280ac7",
+    "deepPerTickScenarios": {
+      "comparisons": 94,
+      "exact": 94,
+      "equivalent": 94
+    },
+    "sourceModules": [
+      "movement",
+      "stage",
+      "course",
+      "story/corruption",
+      "things",
+      "programs",
+      "traps",
+      "ambush",
+      "legacy",
+      "shots",
+      "world",
+      "overseer"
+    ],
+    "comparedTicks": 393525,
+    "wonOnBoth": [
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten",
+      "eleven",
+      "twenty",
+      "hop",
+      "up",
+      "run",
+      "stuck",
+      "down",
+      "copies",
+      "ago",
+      "both",
+      "his"
+    ]
+  }
+}

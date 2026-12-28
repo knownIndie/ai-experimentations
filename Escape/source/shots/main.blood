@@ -1,0 +1,84 @@
+// Stage coordinates are the game's screen units. A thrower is a fictional
+// popup, its cross is one of three reusable hazard slots, not a physics object.
+const DT:f64=1.0/120.0
+// Match the normalized two-argument length used by the original browser VM,
+// including roundoff (this value affects the next simulation frame).
+priv fn length(x:f64,y:f64)->f64 {
+    let a=if x<0.0{-x}else{x}
+    let b=if y<0.0{-y}else{y}
+    let m=if a>b{a}else{b}
+    if m==0.0{return 0.0}
+    let u=a/m
+    let v=b/m
+    m*std.f64.sqrt(u*u+v*v)
+}
+priv fn since(t:f64,v:f64)->f64 {if v == -1.0{-1.0}else{t-v}}
+priv fn crosses(t:f64,k:f64)->bool {t>=k && t-DT<k}
+priv fn emit(mut b:[f64],v:f64){for i in 18..25{if b[i]==0.0{b[i]=v;return}}}
+priv fn launch(mut b:[f64],x:f64,y:f64,vx:f64,vy:f64) {b[14]=x;b[15]=y;b[16]=vx;b[17]=vy;emit(mut b,4.0)}
+@export("escape_throw")
+pub fn escape_throw(mut b:[f64])->i32 {
+    if b.len()<25{return -1}
+    for j in 18..25 {b[j]=0.0}
+    let t=b[0]
+    let now=b[1]
+    let x=b[2]
+    let y=b[3]
+    let t_x=b[7]
+    let t_y=b[8]
+    let leap=b[10]==b[10]
+    if leap && b[12]== -1.0 && x>b[9] && x<b[10]-380.0 {b[12]=t;emit(mut b,1.0)}
+    if leap && b[12]!= -1.0 {
+        let d=since(t,b[12])
+        if d<0.0 || b[13]!= -1.0 {return 0}
+        if crosses(d,0.45){emit(mut b,2.0)}
+        if crosses(d,0.9){emit(mut b,3.0);emit(mut b,5.0)}
+        if (d>0.9 && x>b[10]-190.0)||d>2.4{b[13]=t;emit(mut b,2.0);return 0}
+        for j in 0..2 {
+            let at:f64=if j==0{1.35}else{2.05}
+            if crosses(d,at-0.4167){emit(mut b,6.0)}
+            if crosses(d,at){launch(mut b,b[10]-50.0,418.0,-590.0,0.0)}
+        }
+        return 0
+    }
+    if x<b[5] || x>b[6]{return 0}
+    let beat=now-std.f64.trunc(now/1.25)*1.25
+    let before=beat-DT
+    if before<1.25-0.4167 && beat>=1.25-0.4167 {emit(mut b,6.0)}
+    if before<=0.0 && t>0.5 {
+        let dy=(y-22.0)-t_y
+        let flight=length(x-t_x,dy)/590.0
+        let dx=(x+b[4]*flight*0.92)-t_x
+        let distance=length(dx,dy)
+        launch(mut b,t_x,t_y,(dx/distance)*590.0,(dy/distance)*590.0)
+    }
+    0
+}
+@export("escape_mark")
+pub fn escape_mark(origin:f64,rate:f64,age:f64)->f64{origin+rate*age}
+@export("escape_orb")
+pub fn escape_orb(age:f64,ox:f64,oy:f64,x:f64,y:f64,wall:i32)->i32 {
+    if wall!=0{return 1}
+    if age>2.0{return 2}
+    if x+11.0>ox-10.0 && x-11.0<ox+10.0 && y-3.0>oy-10.0 && y-38.0<oy+10.0{return 3}
+    0
+}
+@export("escape_leaper")
+pub fn escape_leaper(mut b:[f64])->i32{
+    if b.len()<25{return -1}
+    let era=since(b[0],b[12])
+    let dest=b[10]
+    b[14]=b[7];b[15]=b[8]
+    if era<0.0 || dest!=dest{return 0}
+    let away=since(b[0],b[13])
+    if away>=0.0 {
+        let f=away/0.5
+        if f>=1.0{return 1}
+        b[14]=dest+f*160.0;b[15]=394.0-f*f*620.0;return 0
+    }
+    if era<0.45{b[14]=b[7]+std.f64.sin(era*70.0)*5.0;return 0}
+    let r=(era-0.45)/(0.9-0.45)
+    let a:f64=if r<1.0{r}else{1.0}
+    b[14]=b[7]+(dest-b[7])*a;b[15]=b[8]+(394.0-b[8])*a*a-std.f64.sin(a*3.141592653589793)*60.0
+    0
+}

@@ -1,0 +1,1200 @@
+{
+  "source": "Same current released Metro gameplay engine, no drawing/audio playback, fixed 120Hz input tape; every complete level replay, fresh stage, five alternated pairs after a full warmup per engine.",
+  "manifest": {
+    "originalRelease": "7b22e45f9759cf92964440bc78b1307ebd280ac7",
+    "base": "/ai-experimentations/Escape",
+    "scope": "Blood: movement, stage, course, story/corruption, things, programs, traps, ambush, legacy, shots, world, overseer; other page logic in JS, original Skia render",
+    "modules": [
+      "movement",
+      "stage",
+      "course",
+      "story/corruption",
+      "things",
+      "programs",
+      "traps",
+      "ambush",
+      "legacy",
+      "shots",
+      "world",
+      "overseer"
+    ],
+    "gameTickHz": 120,
+    "routes": [
+      "play/ago",
+      "play/both",
+      "play/copies",
+      "play/down",
+      "play/eight",
+      "play/eleven",
+      "play/five",
+      "play/four",
+      "play/his",
+      "play/hop",
+      "play/nine",
+      "play/one",
+      "play/run",
+      "play/seven",
+      "play/six",
+      "play/stuck",
+      "play/ten",
+      "play/three",
+      "play/twenty",
+      "play/two",
+      "play/up"
+    ]
+  },
+  "wasmSha256": {
+    "ambush.wasm": "e425b06b9a61d7cf37b68897f6169ed0b82478ee8e53a815bdfc3b986a84d64b",
+    "canvaskit.wasm": "11e13773783fec05d04a2f8c73b9ad46f98c33359ab680d835b7638bb3b87cde",
+    "legacy.wasm": "4ce51007f103d2da2224b931aa619b7a594b95658c4fe71530ae14ea1d0abf32",
+    "movement.wasm": "55c5041853065f0c19e2b247f47bac8670684367d442a1f452994a89f1b327c4",
+    "overseer.wasm": "757dc760bf108952e0e99b9a10c1edd662617a0104855870ea3b314841860a3e",
+    "programs.wasm": "70c352754b2a579e0e622ba8826fe0a263584d0d49cb42fdbf55dcb24f14a47d",
+    "shots.wasm": "1d10de626a58e141c1a245b3a69d68de31a4253a0ce8f399f0de6028c5c7419a",
+    "things.wasm": "b7477bcaa6a34773e0366b7499ea1954a1f766e35961acf37de9915e7edd591e",
+    "traps.wasm": "0766986f0a9814a2544b68704f934a66d88f7c50871c932986534170dc7d3473",
+    "world.wasm": "29de374b748ba033cd9786723d3b5ca32d2b630b5131b4573e1743d168aa830e"
+  },
+  "runs": [
+    {
+      "pair": 0,
+      "engine": "js",
+      "ticks": 98811,
+      "elapsedMs": 922.11665,
+      "microsecondsPerTick": 9.33212547186042,
+      "routes": [
+        {
+          "id": "one",
+          "ticks": 2569,
+          "ms": 30.871186
+        },
+        {
+          "id": "two",
+          "ticks": 3953,
+          "ms": 32.84308
+        },
+        {
+          "id": "three",
+          "ticks": 5544,
+          "ms": 46.787114
+        },
+        {
+          "id": "four",
+          "ticks": 9104,
+          "ms": 77.635968
+        },
+        {
+          "id": "five",
+          "ticks": 9339,
+          "ms": 89.191783
+        },
+        {
+          "id": "six",
+          "ticks": 5288,
+          "ms": 44.819372
+        },
+        {
+          "id": "seven",
+          "ticks": 5671,
+          "ms": 155.017314
+        },
+        {
+          "id": "eight",
+          "ticks": 10265,
+          "ms": 118.959554
+        },
+        {
+          "id": "nine",
+          "ticks": 5355,
+          "ms": 65.052804
+        },
+        {
+          "id": "ten",
+          "ticks": 10316,
+          "ms": 134.322239
+        },
+        {
+          "id": "eleven",
+          "ticks": 2018,
+          "ms": 7.056156
+        },
+        {
+          "id": "twenty",
+          "ticks": 3155,
+          "ms": 8.429426
+        },
+        {
+          "id": "hop",
+          "ticks": 2624,
+          "ms": 8.068131
+        },
+        {
+          "id": "up",
+          "ticks": 2663,
+          "ms": 10.220792
+        },
+        {
+          "id": "run",
+          "ticks": 5883,
+          "ms": 45.801002
+        },
+        {
+          "id": "stuck",
+          "ticks": 1905,
+          "ms": 6.575116
+        },
+        {
+          "id": "down",
+          "ticks": 2784,
+          "ms": 9.310648
+        },
+        {
+          "id": "copies",
+          "ticks": 3669,
+          "ms": 7.905832
+        },
+        {
+          "id": "ago",
+          "ticks": 3080,
+          "ms": 7.199788
+        },
+        {
+          "id": "both",
+          "ticks": 2270,
+          "ms": 6.380638
+        },
+        {
+          "id": "his",
+          "ticks": 1356,
+          "ms": 9.668707
+        }
+      ]
+    },
+    {
+      "pair": 0,
+      "engine": "blood",
+      "ticks": 98811,
+      "elapsedMs": 1364.3787540000005,
+      "microsecondsPerTick": 13.807964234751196,
+      "routes": [
+        {
+          "id": "one",
+          "ticks": 2569,
+          "ms": 43.700933
+        },
+        {
+          "id": "two",
+          "ticks": 3953,
+          "ms": 53.500982
+        },
+        {
+          "id": "three",
+          "ticks": 5544,
+          "ms": 86.441494
+        },
+        {
+          "id": "four",
+          "ticks": 9104,
+          "ms": 192.150919
+        },
+        {
+          "id": "five",
+          "ticks": 9339,
+          "ms": 175.329077
+        },
+        {
+          "id": "six",
+          "ticks": 5288,
+          "ms": 122.601745
+        },
+        {
+          "id": "seven",
+          "ticks": 5671,
+          "ms": 97.500007
+        },
+        {
+          "id": "eight",
+          "ticks": 10265,
+          "ms": 180.420193
+        },
+        {
+          "id": "nine",
+          "ticks": 5355,
+          "ms": 84.246726
+        },
+        {
+          "id": "ten",
+          "ticks": 10316,
+          "ms": 149.693559
+        },
+        {
+          "id": "eleven",
+          "ticks": 2018,
+          "ms": 10.252707
+        },
+        {
+          "id": "twenty",
+          "ticks": 3155,
+          "ms": 11.718232
+        },
+        {
+          "id": "hop",
+          "ticks": 2624,
+          "ms": 10.867074
+        },
+        {
+          "id": "up",
+          "ticks": 2663,
+          "ms": 13.399055
+        },
+        {
+          "id": "run",
+          "ticks": 5883,
+          "ms": 48.073912
+        },
+        {
+          "id": "stuck",
+          "ticks": 1905,
+          "ms": 5.84183
+        },
+        {
+          "id": "down",
+          "ticks": 2784,
+          "ms": 19.984224
+        },
+        {
+          "id": "copies",
+          "ticks": 3669,
+          "ms": 16.755353
+        },
+        {
+          "id": "ago",
+          "ticks": 3080,
+          "ms": 21.349831
+        },
+        {
+          "id": "both",
+          "ticks": 2270,
+          "ms": 14.108213
+        },
+        {
+          "id": "his",
+          "ticks": 1356,
+          "ms": 6.442688
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "engine": "blood",
+      "ticks": 98811,
+      "elapsedMs": 1203.3382310000002,
+      "microsecondsPerTick": 12.178180880671182,
+      "routes": [
+        {
+          "id": "one",
+          "ticks": 2569,
+          "ms": 27.113987
+        },
+        {
+          "id": "two",
+          "ticks": 3953,
+          "ms": 45.213716
+        },
+        {
+          "id": "three",
+          "ticks": 5544,
+          "ms": 45.228979
+        },
+        {
+          "id": "four",
+          "ticks": 9104,
+          "ms": 221.637616
+        },
+        {
+          "id": "five",
+          "ticks": 9339,
+          "ms": 134.475728
+        },
+        {
+          "id": "six",
+          "ticks": 5288,
+          "ms": 76.714104
+        },
+        {
+          "id": "seven",
+          "ticks": 5671,
+          "ms": 83.663324
+        },
+        {
+          "id": "eight",
+          "ticks": 10265,
+          "ms": 165.294638
+        },
+        {
+          "id": "nine",
+          "ticks": 5355,
+          "ms": 77.561946
+        },
+        {
+          "id": "ten",
+          "ticks": 10316,
+          "ms": 157.72176
+        },
+        {
+          "id": "eleven",
+          "ticks": 2018,
+          "ms": 8.148518
+        },
+        {
+          "id": "twenty",
+          "ticks": 3155,
+          "ms": 14.89183
+        },
+        {
+          "id": "hop",
+          "ticks": 2624,
+          "ms": 15.530064
+        },
+        {
+          "id": "up",
+          "ticks": 2663,
+          "ms": 13.76797
+        },
+        {
+          "id": "run",
+          "ticks": 5883,
+          "ms": 54.205025
+        },
+        {
+          "id": "stuck",
+          "ticks": 1905,
+          "ms": 12.464794
+        },
+        {
+          "id": "down",
+          "ticks": 2784,
+          "ms": 11.585577
+        },
+        {
+          "id": "copies",
+          "ticks": 3669,
+          "ms": 9.26734
+        },
+        {
+          "id": "ago",
+          "ticks": 3080,
+          "ms": 13.539223
+        },
+        {
+          "id": "both",
+          "ticks": 2270,
+          "ms": 8.415112
+        },
+        {
+          "id": "his",
+          "ticks": 1356,
+          "ms": 6.89698
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "engine": "js",
+      "ticks": 98811,
+      "elapsedMs": 726.160651,
+      "microsecondsPerTick": 7.348985952980944,
+      "routes": [
+        {
+          "id": "one",
+          "ticks": 2569,
+          "ms": 18.509635
+        },
+        {
+          "id": "two",
+          "ticks": 3953,
+          "ms": 32.556969
+        },
+        {
+          "id": "three",
+          "ticks": 5544,
+          "ms": 31.302875
+        },
+        {
+          "id": "four",
+          "ticks": 9104,
+          "ms": 91.770336
+        },
+        {
+          "id": "five",
+          "ticks": 9339,
+          "ms": 88.541547
+        },
+        {
+          "id": "six",
+          "ticks": 5288,
+          "ms": 44.687909
+        },
+        {
+          "id": "seven",
+          "ticks": 5671,
+          "ms": 51.725026
+        },
+        {
+          "id": "eight",
+          "ticks": 10265,
+          "ms": 116.285535
+        },
+        {
+          "id": "nine",
+          "ticks": 5355,
+          "ms": 60.058027
+        },
+        {
+          "id": "ten",
+          "ticks": 10316,
+          "ms": 115.608715
+        },
+        {
+          "id": "eleven",
+          "ticks": 2018,
+          "ms": 4.571083
+        },
+        {
+          "id": "twenty",
+          "ticks": 3155,
+          "ms": 7.4457
+        },
+        {
+          "id": "hop",
+          "ticks": 2624,
+          "ms": 7.646015
+        },
+        {
+          "id": "up",
+          "ticks": 2663,
+          "ms": 8.256447
+        },
+        {
+          "id": "run",
+          "ticks": 5883,
+          "ms": 28.227602
+        },
+        {
+          "id": "stuck",
+          "ticks": 1905,
+          "ms": 2.313928
+        },
+        {
+          "id": "down",
+          "ticks": 2784,
+          "ms": 3.331431
+        },
+        {
+          "id": "copies",
+          "ticks": 3669,
+          "ms": 3.91242
+        },
+        {
+          "id": "ago",
+          "ticks": 3080,
+          "ms": 4.087679
+        },
+        {
+          "id": "both",
+          "ticks": 2270,
+          "ms": 3.985588
+        },
+        {
+          "id": "his",
+          "ticks": 1356,
+          "ms": 1.336184
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "engine": "js",
+      "ticks": 98811,
+      "elapsedMs": 892.5585289999998,
+      "microsecondsPerTick": 9.032987511511873,
+      "routes": [
+        {
+          "id": "one",
+          "ticks": 2569,
+          "ms": 14.22811
+        },
+        {
+          "id": "two",
+          "ticks": 3953,
+          "ms": 35.682085
+        },
+        {
+          "id": "three",
+          "ticks": 5544,
+          "ms": 31.790625
+        },
+        {
+          "id": "four",
+          "ticks": 9104,
+          "ms": 93.048956
+        },
+        {
+          "id": "five",
+          "ticks": 9339,
+          "ms": 87.358749
+        },
+        {
+          "id": "six",
+          "ticks": 5288,
+          "ms": 179.85917
+        },
+        {
+          "id": "seven",
+          "ticks": 5671,
+          "ms": 56.613118
+        },
+        {
+          "id": "eight",
+          "ticks": 10265,
+          "ms": 109.602641
+        },
+        {
+          "id": "nine",
+          "ticks": 5355,
+          "ms": 78.151022
+        },
+        {
+          "id": "ten",
+          "ticks": 10316,
+          "ms": 130.884532
+        },
+        {
+          "id": "eleven",
+          "ticks": 2018,
+          "ms": 4.678111
+        },
+        {
+          "id": "twenty",
+          "ticks": 3155,
+          "ms": 7.537926
+        },
+        {
+          "id": "hop",
+          "ticks": 2624,
+          "ms": 6.963798
+        },
+        {
+          "id": "up",
+          "ticks": 2663,
+          "ms": 7.496234
+        },
+        {
+          "id": "run",
+          "ticks": 5883,
+          "ms": 27.360611
+        },
+        {
+          "id": "stuck",
+          "ticks": 1905,
+          "ms": 2.081415
+        },
+        {
+          "id": "down",
+          "ticks": 2784,
+          "ms": 3.565608
+        },
+        {
+          "id": "copies",
+          "ticks": 3669,
+          "ms": 6.326156
+        },
+        {
+          "id": "ago",
+          "ticks": 3080,
+          "ms": 5.000107
+        },
+        {
+          "id": "both",
+          "ticks": 2270,
+          "ms": 3.017247
+        },
+        {
+          "id": "his",
+          "ticks": 1356,
+          "ms": 1.312308
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "engine": "blood",
+      "ticks": 98811,
+      "elapsedMs": 1087.7191540000001,
+      "microsecondsPerTick": 11.008077582455396,
+      "routes": [
+        {
+          "id": "one",
+          "ticks": 2569,
+          "ms": 23.640506
+        },
+        {
+          "id": "two",
+          "ticks": 3953,
+          "ms": 49.424317
+        },
+        {
+          "id": "three",
+          "ticks": 5544,
+          "ms": 79.462439
+        },
+        {
+          "id": "four",
+          "ticks": 9104,
+          "ms": 127.588463
+        },
+        {
+          "id": "five",
+          "ticks": 9339,
+          "ms": 126.58827
+        },
+        {
+          "id": "six",
+          "ticks": 5288,
+          "ms": 63.126575
+        },
+        {
+          "id": "seven",
+          "ticks": 5671,
+          "ms": 90.956044
+        },
+        {
+          "id": "eight",
+          "ticks": 10265,
+          "ms": 175.224056
+        },
+        {
+          "id": "nine",
+          "ticks": 5355,
+          "ms": 73.684249
+        },
+        {
+          "id": "ten",
+          "ticks": 10316,
+          "ms": 139.973275
+        },
+        {
+          "id": "eleven",
+          "ticks": 2018,
+          "ms": 8.024176
+        },
+        {
+          "id": "twenty",
+          "ticks": 3155,
+          "ms": 12.246176
+        },
+        {
+          "id": "hop",
+          "ticks": 2624,
+          "ms": 13.3523
+        },
+        {
+          "id": "up",
+          "ticks": 2663,
+          "ms": 13.369746
+        },
+        {
+          "id": "run",
+          "ticks": 5883,
+          "ms": 44.832276
+        },
+        {
+          "id": "stuck",
+          "ticks": 1905,
+          "ms": 4.991766
+        },
+        {
+          "id": "down",
+          "ticks": 2784,
+          "ms": 11.581324
+        },
+        {
+          "id": "copies",
+          "ticks": 3669,
+          "ms": 8.742247
+        },
+        {
+          "id": "ago",
+          "ticks": 3080,
+          "ms": 10.334641
+        },
+        {
+          "id": "both",
+          "ticks": 2270,
+          "ms": 6.918012
+        },
+        {
+          "id": "his",
+          "ticks": 1356,
+          "ms": 3.658296
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "engine": "blood",
+      "ticks": 98811,
+      "elapsedMs": 1184.2739390000002,
+      "microsecondsPerTick": 11.985243940451976,
+      "routes": [
+        {
+          "id": "one",
+          "ticks": 2569,
+          "ms": 23.583488
+        },
+        {
+          "id": "two",
+          "ticks": 3953,
+          "ms": 40.516298
+        },
+        {
+          "id": "three",
+          "ticks": 5544,
+          "ms": 44.708543
+        },
+        {
+          "id": "four",
+          "ticks": 9104,
+          "ms": 122.822998
+        },
+        {
+          "id": "five",
+          "ticks": 9339,
+          "ms": 133.414198
+        },
+        {
+          "id": "six",
+          "ticks": 5288,
+          "ms": 152.082283
+        },
+        {
+          "id": "seven",
+          "ticks": 5671,
+          "ms": 100.348809
+        },
+        {
+          "id": "eight",
+          "ticks": 10265,
+          "ms": 157.560167
+        },
+        {
+          "id": "nine",
+          "ticks": 5355,
+          "ms": 80.895044
+        },
+        {
+          "id": "ten",
+          "ticks": 10316,
+          "ms": 170.565169
+        },
+        {
+          "id": "eleven",
+          "ticks": 2018,
+          "ms": 10.136248
+        },
+        {
+          "id": "twenty",
+          "ticks": 3155,
+          "ms": 16.925584
+        },
+        {
+          "id": "hop",
+          "ticks": 2624,
+          "ms": 21.582231
+        },
+        {
+          "id": "up",
+          "ticks": 2663,
+          "ms": 13.472388
+        },
+        {
+          "id": "run",
+          "ticks": 5883,
+          "ms": 49.416029
+        },
+        {
+          "id": "stuck",
+          "ticks": 1905,
+          "ms": 4.675459
+        },
+        {
+          "id": "down",
+          "ticks": 2784,
+          "ms": 11.473423
+        },
+        {
+          "id": "copies",
+          "ticks": 3669,
+          "ms": 8.377349
+        },
+        {
+          "id": "ago",
+          "ticks": 3080,
+          "ms": 9.981208
+        },
+        {
+          "id": "both",
+          "ticks": 2270,
+          "ms": 7.819054
+        },
+        {
+          "id": "his",
+          "ticks": 1356,
+          "ms": 3.917969
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "engine": "js",
+      "ticks": 98811,
+      "elapsedMs": 722.2014789999997,
+      "microsecondsPerTick": 7.30891782291445,
+      "routes": [
+        {
+          "id": "one",
+          "ticks": 2569,
+          "ms": 20.913158
+        },
+        {
+          "id": "two",
+          "ticks": 3953,
+          "ms": 29.563975
+        },
+        {
+          "id": "three",
+          "ticks": 5544,
+          "ms": 35.047998
+        },
+        {
+          "id": "four",
+          "ticks": 9104,
+          "ms": 91.397452
+        },
+        {
+          "id": "five",
+          "ticks": 9339,
+          "ms": 89.897026
+        },
+        {
+          "id": "six",
+          "ticks": 5288,
+          "ms": 39.585102
+        },
+        {
+          "id": "seven",
+          "ticks": 5671,
+          "ms": 51.66362
+        },
+        {
+          "id": "eight",
+          "ticks": 10265,
+          "ms": 110.262488
+        },
+        {
+          "id": "nine",
+          "ticks": 5355,
+          "ms": 60.248991
+        },
+        {
+          "id": "ten",
+          "ticks": 10316,
+          "ms": 111.785604
+        },
+        {
+          "id": "eleven",
+          "ticks": 2018,
+          "ms": 4.909955
+        },
+        {
+          "id": "twenty",
+          "ticks": 3155,
+          "ms": 7.027625
+        },
+        {
+          "id": "hop",
+          "ticks": 2624,
+          "ms": 7.12592
+        },
+        {
+          "id": "up",
+          "ticks": 2663,
+          "ms": 8.220056
+        },
+        {
+          "id": "run",
+          "ticks": 5883,
+          "ms": 33.783415
+        },
+        {
+          "id": "stuck",
+          "ticks": 1905,
+          "ms": 2.215114
+        },
+        {
+          "id": "down",
+          "ticks": 2784,
+          "ms": 3.483116
+        },
+        {
+          "id": "copies",
+          "ticks": 3669,
+          "ms": 4.269734
+        },
+        {
+          "id": "ago",
+          "ticks": 3080,
+          "ms": 5.82722
+        },
+        {
+          "id": "both",
+          "ticks": 2270,
+          "ms": 3.51218
+        },
+        {
+          "id": "his",
+          "ticks": 1356,
+          "ms": 1.46173
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "engine": "js",
+      "ticks": 98811,
+      "elapsedMs": 816.7883640000001,
+      "microsecondsPerTick": 8.266168382062727,
+      "routes": [
+        {
+          "id": "one",
+          "ticks": 2569,
+          "ms": 13.94736
+        },
+        {
+          "id": "two",
+          "ticks": 3953,
+          "ms": 26.771699
+        },
+        {
+          "id": "three",
+          "ticks": 5544,
+          "ms": 29.41177
+        },
+        {
+          "id": "four",
+          "ticks": 9104,
+          "ms": 87.103868
+        },
+        {
+          "id": "five",
+          "ticks": 9339,
+          "ms": 86.956726
+        },
+        {
+          "id": "six",
+          "ticks": 5288,
+          "ms": 40.857452
+        },
+        {
+          "id": "seven",
+          "ticks": 5671,
+          "ms": 49.650856
+        },
+        {
+          "id": "eight",
+          "ticks": 10265,
+          "ms": 108.632239
+        },
+        {
+          "id": "nine",
+          "ticks": 5355,
+          "ms": 60.012056
+        },
+        {
+          "id": "ten",
+          "ticks": 10316,
+          "ms": 232.056256
+        },
+        {
+          "id": "eleven",
+          "ticks": 2018,
+          "ms": 5.374822
+        },
+        {
+          "id": "twenty",
+          "ticks": 3155,
+          "ms": 8.591074
+        },
+        {
+          "id": "hop",
+          "ticks": 2624,
+          "ms": 6.855239
+        },
+        {
+          "id": "up",
+          "ticks": 2663,
+          "ms": 9.30529
+        },
+        {
+          "id": "run",
+          "ticks": 5883,
+          "ms": 30.204381
+        },
+        {
+          "id": "stuck",
+          "ticks": 1905,
+          "ms": 2.322552
+        },
+        {
+          "id": "down",
+          "ticks": 2784,
+          "ms": 4.89242
+        },
+        {
+          "id": "copies",
+          "ticks": 3669,
+          "ms": 2.534255
+        },
+        {
+          "id": "ago",
+          "ticks": 3080,
+          "ms": 2.775982
+        },
+        {
+          "id": "both",
+          "ticks": 2270,
+          "ms": 4.379932
+        },
+        {
+          "id": "his",
+          "ticks": 1356,
+          "ms": 4.152135
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "engine": "blood",
+      "ticks": 98811,
+      "elapsedMs": 1018.8825160000002,
+      "microsecondsPerTick": 10.31142803938833,
+      "routes": [
+        {
+          "id": "one",
+          "ticks": 2569,
+          "ms": 23.83533
+        },
+        {
+          "id": "two",
+          "ticks": 3953,
+          "ms": 39.099746
+        },
+        {
+          "id": "three",
+          "ticks": 5544,
+          "ms": 52.873314
+        },
+        {
+          "id": "four",
+          "ticks": 9104,
+          "ms": 142.523809
+        },
+        {
+          "id": "five",
+          "ticks": 9339,
+          "ms": 128.239154
+        },
+        {
+          "id": "six",
+          "ticks": 5288,
+          "ms": 63.598366
+        },
+        {
+          "id": "seven",
+          "ticks": 5671,
+          "ms": 76.525507
+        },
+        {
+          "id": "eight",
+          "ticks": 10265,
+          "ms": 152.228938
+        },
+        {
+          "id": "nine",
+          "ticks": 5355,
+          "ms": 69.77338
+        },
+        {
+          "id": "ten",
+          "ticks": 10316,
+          "ms": 134.502773
+        },
+        {
+          "id": "eleven",
+          "ticks": 2018,
+          "ms": 7.992879
+        },
+        {
+          "id": "twenty",
+          "ticks": 3155,
+          "ms": 12.463685
+        },
+        {
+          "id": "hop",
+          "ticks": 2624,
+          "ms": 12.283929
+        },
+        {
+          "id": "up",
+          "ticks": 2663,
+          "ms": 13.29972
+        },
+        {
+          "id": "run",
+          "ticks": 5883,
+          "ms": 45.473477
+        },
+        {
+          "id": "stuck",
+          "ticks": 1905,
+          "ms": 5.741604
+        },
+        {
+          "id": "down",
+          "ticks": 2784,
+          "ms": 11.050146
+        },
+        {
+          "id": "copies",
+          "ticks": 3669,
+          "ms": 8.004076
+        },
+        {
+          "id": "ago",
+          "ticks": 3080,
+          "ms": 8.877777
+        },
+        {
+          "id": "both",
+          "ticks": 2270,
+          "ms": 6.797563
+        },
+        {
+          "id": "his",
+          "ticks": 1356,
+          "ms": 3.697343
+        }
+      ]
+    }
+  ]
+}

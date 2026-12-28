@@ -45,6 +45,21 @@
       "directory": "legacy",
       "package": "escape_legacy",
       "file": "legacy.wasm"
+    },
+    "shots": {
+      "directory": "shots",
+      "package": "escape_shots",
+      "file": "shots.wasm"
+    },
+    "world": {
+      "directory": "world",
+      "package": "escape_world",
+      "file": "world.wasm"
+    },
+    "overseer": {
+      "directory": "overseer",
+      "package": "escape_overseer",
+      "file": "overseer.wasm"
     }
   }
 }

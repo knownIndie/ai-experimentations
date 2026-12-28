@@ -1,0 +1,4 @@
+Package {
+    name: "escape_overseer"
+    ffi: Ffi { symbols: ["escape_possible_lessons","escape_learn","escape_adaptive_trap"], common: Link { ld_flags: ["--export-memory"] } }
+}

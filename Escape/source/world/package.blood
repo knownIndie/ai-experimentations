@@ -1,0 +1,4 @@
+Package {
+ name: "escape_world"
+ ffi: Ffi { symbols: ["escape_world","escape_start_key","escape_ambush_aim","escape_life_value"], common: Link { ld_flags: ["--export-memory"] } }
+}

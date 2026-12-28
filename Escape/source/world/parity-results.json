@@ -1,0 +1,9 @@
+{
+  "source": "pinned unmodified release module 945, deterministic synthetic authored layouts",
+  "moduleSha256": "29de374b748ba033cd9786723d3b5ca32d2b630b5131b4573e1743d168aa830e",
+  "layouts": 330,
+  "exactWorlds": 9900,
+  "comparedColliderRows": 314224,
+  "wasmBuilds": 2640,
+  "cacheHits": 7260
+}

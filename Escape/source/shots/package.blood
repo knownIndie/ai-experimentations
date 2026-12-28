@@ -1,0 +1,1 @@
+Package { name:"escape_shots", ffi:Ffi { symbols:["escape_throw","escape_orb","escape_leaper","escape_mark"], common:Link { ld_flags:["--export-memory"] } } }

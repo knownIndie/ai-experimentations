@@ -6,7 +6,7 @@ import crypto from 'node:crypto';import {performance} from 'node:perf_hooks';imp
 const web=process.env.BENCH_WEB?path.resolve(process.env.BENCH_WEB):path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../web'), chunks=path.join(web,'_expo/static/js/web');
 const spec=JSON.parse(fs.readFileSync(path.join(web,'experiment-build.json'))), factories=new Map();
 for(const f of fs.readdirSync(chunks)){for(const l of fs.readFileSync(path.join(chunks,f),'utf8').split('\n')){
- if(!l.startsWith('__d(')||!l.endsWith(');'))continue;const m=l.match(/\},([0-9]+),\[/);if(m)factories.set(+m[1],l);
+ if(!l.startsWith('__d(')||!l.endsWith(');'))continue;const m=l.match(/\},([0-9]+),\[/);if(m){const id=+m[1];factories.set(id,id===945 && process.env.AB_WORLD==='1'?l.replace('if(globalThis.EscapeLab.engine==="blood")return globalThis.EscapeWorld.addCourseSolids','if(globalThis.EscapeLab.engine==="blood" && globalThis.EscapeLab.world!==false)return globalThis.EscapeWorld.addCourseSolids'):l);}
 }}
 const originalFile=new Map();if(process.env.ORIGINAL_PUBLIC){const dir=path.join(process.env.ORIGINAL_PUBLIC,'_expo/static/js/web');
 for(const f of fs.readdirSync(dir)){if(!fs.readdirSync(chunks).includes(f))continue;
@@ -40,30 +40,30 @@ if(process.argv[2]){
  if(process.env.LEGACY_INPUTS){const used=new Set(r.map(o=>o.id));for(const f of JSON.parse(fs.readFileSync(process.env.LEGACY_INPUTS))){if(f.startAt!==0||!f.name.endsWith(', won')||used.has(f.page))continue;used.add(f.page);r.push({id:f.page,inputs:f.inputs.map(([m,n])=>[n,m])});}}
  for(const x of r){if(x.verifiedWin===false)continue;const seq=x.inputs.flatMap(([n,m])=>Array(n).fill(m));tests.push({id:x.id,kind:'recording',inputs:Uint8Array.from(seq)});}
 }
-const arms={js:{Class:origClass,pages:jPages},blood:{Class:bloodClass,pages:bPages}};
+const arms={js:{Class:origClass,pages:jPages},blood:{Class:bloodClass,pages:bPages}};if(process.env.AB_WORLD==='1'){if(!spec.modules.includes('world'))throw Error('A/B requires world module');arms.bloodWithoutWorld=arms.blood;}const names=Object.keys(arms);
 function run(which,test){
- lab.engine=which;const {Class,pages}=arms[which],p=pages.find(x=>x.id===test.id);if(!p)throw Error('Unknown route '+test.id);
+ lab.engine=which==='js'?'js':'blood';lab.world=which!=='bloodWithoutWorld';const {Class,pages}=arms[which],p=pages.find(x=>x.id===test.id);if(!p)throw Error('Unknown route '+test.id);
  const s=new Class(p),bs=test.inputs,t=performance.now();
  for(let i=0;i<bs.length;i++){s.step(key[bs[i]]);s.sounds.length=0;s.lines.length=0;}
  return {ms:performance.now()-t,end:[s.body.x,s.body.y,s.body.vx,s.body.vy,s.body.jumps,s.save,s.breaks,s.state,s.brokenBy,s.clock,s.time,s.camera.x,s.camera.y]};
 }
-const reps=Math.max(3,+(process.env.SAMPLES||9)),times={js:[],blood:[]},per={};
-for(let rev=0;rev<2;rev++){for(const [i,test] of tests.entries()){for(const name of (i+rev)%2?['js','blood']:['blood','js'])run(name,test);}}
+const reps=Math.max(3,+(process.env.SAMPLES||9)),times=Object.fromEntries(names.map(k=>[k,[]])),per={};
+for(let rev=0;rev<2;rev++){for(const [i,test] of tests.entries()){for(let j=0;j<names.length;j++)run(names[(j+i+rev)%names.length],test);}}
 let firstDiff=null,wins=0;let units=0;let maxFloat=0;
 for(let round=0;round<reps;round++){
- const sum={js:0,blood:0};for(const [i,test] of tests.entries()){
-  const results={},k=test.id+' / '+test.kind;per[k]??={js:[],blood:[]};
-  for(const name of (i+round)%2?['js','blood']:['blood','js']){const r=run(name,test);results[name]=r;sum[name]+=r.ms;per[k][name].push(r.ms);}
-  if(round===0){units+=test.inputs.length;const {js,blood}=results;
+ const sum=Object.fromEntries(names.map(k=>[k,0]));for(const [i,test] of tests.entries()){
+  const results={},k=test.id+' / '+test.kind;per[k]??=Object.fromEntries(names.map(k=>[k,[]]));
+  for(let j=0;j<names.length;j++){const name=names[(j+i+round)%names.length];const r=run(name,test);results[name]=r;sum[name]+=r.ms;per[k][name].push(r.ms);}
+  if(round===0){units+=test.inputs.length;const {js,blood}=results;if(results.bloodWithoutWorld)assert.deepEqual(blood.end,results.bloodWithoutWorld.end,'Cached vs original world endpoints diverged');
    for(let i=0;i<js.end.length;i++){let a=js.end[i],b=blood.end[i];if(typeof a==='number')maxFloat=Math.max(maxFloat,Math.abs(a-b));
     if(typeof a==='number'?!(Math.abs(a-b)<1e-8):a!==b){firstDiff??={id:test.id,kind:test.kind,field:i,original:a,blood:b};}}
    if(test.kind==='recording'&&js.end[7]==='won'&&blood.end[7]==='won')wins++;
   }
- }times.js.push(sum.js);times.blood.push(sum.blood);
+ }for(const name of names)times[name].push(sum[name]);
 }
 const pct=(a,p)=>[...a].sort((a,b)=>a-b)[Math.ceil(a.length*p)-1];
 console.log(JSON.stringify({mode:'per release simulation only; no renderer, no audio, same-realm paired warmed alternating passes',
  jsBaseline:originalFile.size?'unpatched original release':'original JS branch of same Pages export',
  modules:spec.modules,hashes,release:spec.originalRelease,node:process.version,levels:jPages.length,fixtures:tests.length,fullWins:wins,
- ticksPerSample:units,samples:reps,firstFinalStateMismatch:firstDiff,maxEndFloatDelta:maxFloat,medianMs:{js:pct(times.js,.5),blood:pct(times.blood,.5)},p95Ms:{js:pct(times.js,.95),blood:pct(times.blood,.95)},jsDivBlood:pct(times.js,.5)/pct(times.blood,.5),samplesMs:times,perRouteMedianMs:Object.fromEntries(Object.entries(per).map(([k,v])=>[k,[pct(v.js,.5),pct(v.blood,.5)]]))},null,2));
+ ticksPerSample:units,samples:reps,firstFinalStateMismatch:firstDiff,maxEndFloatDelta:maxFloat,medianMs:Object.fromEntries(names.map(k=>[k,pct(times[k],.5)])),p95Ms:Object.fromEntries(names.map(k=>[k,pct(times[k],.95)])),withoutWorldDivWith:times.bloodWithoutWorld?pct(times.bloodWithoutWorld,.5)/pct(times.blood,.5):undefined,jsDivBlood:pct(times.js,.5)/pct(times.blood,.5),samplesMs:times,perRouteMedianMs:Object.fromEntries(Object.entries(per).map(([k,v])=>[k,[pct(v.js,.5),pct(v.blood,.5)]]))},null,2));
 if(firstDiff)process.exitCode=1;

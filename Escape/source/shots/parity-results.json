@@ -1,0 +1,21 @@
+{
+  "scenarios": 30,
+  "pairedTicks": 51000,
+  "poseComparisons": 136000,
+  "effects": {
+    "aim": 686,
+    "throw": 824,
+    "break:cross": 1861,
+    "splat": 470,
+    "creak": 20,
+    "hop": 45,
+    "thud": 19
+  },
+  "wasmBytes": 9631,
+  "wasmSha256": "1d10de626a58e141c1a245b3a69d68de31a4253a0ce8f399f0de6028c5c7419a",
+  "wasmCounters": {
+    "ticks": 51000,
+    "throwers": 136000,
+    "slots": 76981
+  }
+}

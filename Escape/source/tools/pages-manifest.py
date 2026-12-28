@@ -38,7 +38,7 @@ else:print(json.dumps(report,indent=2))
 # source/web to make an independent local rebuild trivial.
 if args.source_report or args.combined_report:
  logical={x for x in ['README.md','browser-host.md','THIRD-PARTY-NOTICES.md'] if (ROOT/x).is_file()}
- for d in ['engine','programs','traps','ambush','things','legacy']:
+ for d in ['engine','programs','traps','ambush','things','legacy','shots','world','overseer']:
   for f in (ROOT/d).iterdir():
    if not f.is_file() or f.is_symlink():continue
    if f.suffix in ('.blood','.py','.mjs','.md') or f.name=='parity-results.json':logical.add(f.relative_to(ROOT).as_posix())
