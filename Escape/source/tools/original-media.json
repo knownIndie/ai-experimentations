@@ -1,0 +1,259 @@
+{
+  "repository": "knownIndie/escape-game",
+  "ref": "7b22e45f9759cf92964440bc78b1307ebd280ac7",
+  "check": "Each existing audio asset was checked against its blob SHA via the connected, user-authorized original GitHub library. Files are reused unchanged; none were newly generated or fetched from external music sites.",
+  "files": [
+    {
+      "gitBlob": "a87e473132be173eacb5fa8f0e13085eb3aad1b5",
+      "path": "assets/assets/audio/effects/aim.5cc39e1473ba7a8a2247f4f8f06055db.wav"
+    },
+    {
+      "gitBlob": "c1a41b4ff4cecd274c1a9a9c81458ddd8776bdaa",
+      "path": "assets/assets/audio/effects/break.b47a5d4c543dddf3694fccba149dbcfe.wav"
+    },
+    {
+      "gitBlob": "ba5c003054d7934e51fee843485c3b37fce100b4",
+      "path": "assets/assets/audio/effects/chug.d4dcea542e7b9e55edd340e9ddb0283d.wav"
+    },
+    {
+      "gitBlob": "b1e441ef4b13708b618b337f3c899a7b7cec944c",
+      "path": "assets/assets/audio/effects/click.239101b4340e7d3da19977073531a236.wav"
+    },
+    {
+      "gitBlob": "6b66d57503b1bd2658686c8db76c4d380ea6a571",
+      "path": "assets/assets/audio/effects/crack.3b1023fdb925208ce34ea3839b25ebde.wav"
+    },
+    {
+      "gitBlob": "602924444bfa74f2225d806ca1969afa5ab6fbe5",
+      "path": "assets/assets/audio/effects/creak.d8ad2b3069bb54e7af3b366abc6e0d57.wav"
+    },
+    {
+      "gitBlob": "80b1a0f52e7f80fa7f4afda87a22b35546bee4d1",
+      "path": "assets/assets/audio/effects/delete.d0545c783287de8bf614e10e43a8e0f7.wav"
+    },
+    {
+      "gitBlob": "0f8692805baa69ccc3c314dbf2c824c1e9055c91",
+      "path": "assets/assets/audio/effects/ding.ce3b4e36514a4cb03b5f4e9351795bdf.wav"
+    },
+    {
+      "gitBlob": "e6dd909492075cb64f647c85ff005b8edfc20c23",
+      "path": "assets/assets/audio/effects/engine.ad553bc564540b97266849782f89d357.wav"
+    },
+    {
+      "gitBlob": "9b3b1347a37b4fd4feae59fe291d67e8cbc16c72",
+      "path": "assets/assets/audio/effects/glitch.d3d733f84739b6ce58336282fdda748e.wav"
+    },
+    {
+      "gitBlob": "dfba9a7164538ada26c68c93dba7e260a9a61ca4",
+      "path": "assets/assets/audio/effects/hop.358bfba2f8cc66e141ad0a2b01d68f21.wav"
+    },
+    {
+      "gitBlob": "990bb65c897d5e3c714e722e0576e35714001744",
+      "path": "assets/assets/audio/effects/jump.e863d9362961c51effca57f86a678a07.wav"
+    },
+    {
+      "gitBlob": "f7084c9f84381581f07d71cc2ccdddcf0b06862a",
+      "path": "assets/assets/audio/effects/lock.121e05d31b3158050d6ade07c12990bb.wav"
+    },
+    {
+      "gitBlob": "5cdc3eef112e651b54b29be092d164ed34494acb",
+      "path": "assets/assets/audio/effects/mouse.a74e6fe531d2683fd19debbc4420b60a.wav"
+    },
+    {
+      "gitBlob": "541e3be9e8723c804b56dbec242361c882069786",
+      "path": "assets/assets/audio/effects/pick.8a86a1052d65cb97ca7c931b4d32fb61.wav"
+    },
+    {
+      "gitBlob": "0734d3df46ea977702ec102dea2831f1a55b75ca",
+      "path": "assets/assets/audio/effects/pop.a7b3a78ec47ebbb8a56377b593d1d337.wav"
+    },
+    {
+      "gitBlob": "1ada3514c57fe6bbe6cad893e05736fc84a51d62",
+      "path": "assets/assets/audio/effects/save.629342652ea31a993609416d593f0039.wav"
+    },
+    {
+      "gitBlob": "9e96ebdaec76e59450b60dc9c5e221c3775af29f",
+      "path": "assets/assets/audio/effects/shing.54f77121330e2f2a92c6338c0fe3a840.wav"
+    },
+    {
+      "gitBlob": "93b8762d3c27140a8054ba5b3c468ac15d804c7f",
+      "path": "assets/assets/audio/effects/slam.c23f16d60711fce3e1d7a65574593cca.wav"
+    },
+    {
+      "gitBlob": "13af81c8ef275897f5c0e259420c2b3f1e1412e0",
+      "path": "assets/assets/audio/effects/splat.e3c6cdc7759b61d47fb509998a35e4da.wav"
+    },
+    {
+      "gitBlob": "f17acda37210009fd6b101daca0db96f6e78984c",
+      "path": "assets/assets/audio/effects/step.229ae72564ce6be5fcc06ef7f2dffe00.wav"
+    },
+    {
+      "gitBlob": "60f7e29b30df8f9eff6b9fe25622c7f0dd5a8fc1",
+      "path": "assets/assets/audio/effects/tap.2aed6533c76a66d63370f437af493203.wav"
+    },
+    {
+      "gitBlob": "2a0300630198ee29ab18abe6f44b49ba69be6461",
+      "path": "assets/assets/audio/effects/throw.5ee498c01710254b69052618d54956f4.wav"
+    },
+    {
+      "gitBlob": "e0b67b1230749c947521fb375fe6dc46d2331af3",
+      "path": "assets/assets/audio/effects/thud.aa9e8f05fc28c8e7a8602290291abaa8.wav"
+    },
+    {
+      "gitBlob": "e3c0bfaa1f3a5e8336679df2797297cf281d5c29",
+      "path": "assets/assets/audio/effects/type.2640bcce2b83df85490142ade9ab2629.wav"
+    },
+    {
+      "gitBlob": "51f83ce112252876524daa03fef85d59d925094d",
+      "path": "assets/assets/audio/effects/undo.ad61921b8939596f4ddd6fc75b2c35c7.wav"
+    },
+    {
+      "gitBlob": "168907bb3b137bad1c16ab22a053312ce856ce04",
+      "path": "assets/assets/audio/effects/wheels.5fcb7909770f3649868be767fe992c2f.wav"
+    },
+    {
+      "gitBlob": "97b3228e60e2855079f84e24ceb7838f54a1988c",
+      "path": "assets/assets/audio/effects/win.ed4231d713c150afc2fb6a8079ae3bba.wav"
+    },
+    {
+      "gitBlob": "4cb714a0b5e87e30a6d940bf40808508cd07927d",
+      "path": "assets/assets/audio/music/arp.157758f1364f3dd85c4087ba84149a64.mp3"
+    },
+    {
+      "gitBlob": "e641189f73cce440af921103ad308defcd0435c3",
+      "path": "assets/assets/audio/music/bass.d60c191b0323568683adf6d7d920e538.mp3"
+    },
+    {
+      "gitBlob": "715435bfe5b887ebfd61d9390b13da82e1446e3d",
+      "path": "assets/assets/audio/music/drums.6570c250fa8993172c4a369c3fcd5d09.mp3"
+    },
+    {
+      "gitBlob": "482df867e69ec2111fe949be74dd8e7a0267ca30",
+      "path": "assets/assets/audio/music/end.fe8902e6363bc431a1b5a51158361b4a.mp3"
+    },
+    {
+      "gitBlob": "61a61f584856284ba9228e0468426b1bec3bc046",
+      "path": "assets/assets/audio/music/ink.3e1d2b6d66d675d932a550e7b6929dc6.mp3"
+    },
+    {
+      "gitBlob": "06a1cf4a0a0d4c1fccaa5843feb723afcd2913be",
+      "path": "assets/assets/audio/music/pip/arp.24d56b763e3a8fd6a0525aa8e04c6ccb.mp3"
+    },
+    {
+      "gitBlob": "30c7145fad2335d612f85fda7c4cadc4ed28c47e",
+      "path": "assets/assets/audio/music/pip/bass.cf1e8a2d3f24eb3fdaa146b87335638a.mp3"
+    },
+    {
+      "gitBlob": "3a7b30116e22ce610853af016f225efbc025bcae",
+      "path": "assets/assets/audio/music/pip/drums.531199302a18fbc60f786680f1f73bb9.mp3"
+    },
+    {
+      "gitBlob": "07a0708d8a3fb64ff1d53575eeb1079fbd71b4af",
+      "path": "assets/assets/audio/music/pip/end.b8c02b165cfd4d2721203264bca97341.mp3"
+    },
+    {
+      "gitBlob": "dc6d121e02b207f863e7879adb9eb6cdef36c5e0",
+      "path": "assets/assets/audio/music/pip/ink.da6c0050b83e56b43a0f97fd3ad5877e.mp3"
+    },
+    {
+      "gitBlob": "2c4914cf60b8ae897e14930c20da4db3e25c59e4",
+      "path": "assets/assets/audio/music/pip/top.32ad3a6c76dccc31292c7f8b724a3001.mp3"
+    },
+    {
+      "gitBlob": "0b1f9933638002773f0e23d64ce0f4c65eb99a83",
+      "path": "assets/assets/audio/music/pip/tune.f1468a65256fa3443f8d6d14b6c44a51.mp3"
+    },
+    {
+      "gitBlob": "1172b1ad89c0f1462a3cb7264d160bfb18bc799a",
+      "path": "assets/assets/audio/music/snare/arp.b6e1d413ace74eaddc9fc257c5d33e14.mp3"
+    },
+    {
+      "gitBlob": "3f92a2938c3e464eeca4098f0cd51bea5145a157",
+      "path": "assets/assets/audio/music/snare/bass.0de912e1706045181f930a95b83b23d7.mp3"
+    },
+    {
+      "gitBlob": "cce0996bfa40b2c21ae1a3df6c5886ca4de7540e",
+      "path": "assets/assets/audio/music/snare/drums.74c07ba3f89382e89ca4f8629cdadbf4.mp3"
+    },
+    {
+      "gitBlob": "274cd7f04cf9305368b94883cfa37fbb6b1df9d4",
+      "path": "assets/assets/audio/music/snare/end.1a5aaaf8d7c476ad9ed50876ee1d1139.mp3"
+    },
+    {
+      "gitBlob": "22970375f649aa2664d037b9251d2ecf674eb7e3",
+      "path": "assets/assets/audio/music/snare/ink.5017ef16431bc4be91afeb1aabad23c9.mp3"
+    },
+    {
+      "gitBlob": "6d6cad1f8addb5ea65632a48bc7e2be05bbde741",
+      "path": "assets/assets/audio/music/snare/top.0cbd66c2fb5e01558fc30125fd27a4cf.mp3"
+    },
+    {
+      "gitBlob": "ce887e724c6d4a84b0e413411db9b535d9a91ce0",
+      "path": "assets/assets/audio/music/snare/tune.3ce11a1a46bf51e17db8d4fcc9de7696.mp3"
+    },
+    {
+      "gitBlob": "9eb3c5c63cf7a1d99fca4bf5ae6726cf4d1937cc",
+      "path": "assets/assets/audio/music/top.5c559dd8ccc1497dff2412e7579afa6b.mp3"
+    },
+    {
+      "gitBlob": "c94f91419ab370c4cfbbaa9048078f851d1be52e",
+      "path": "assets/assets/audio/music/tune.92a7d435dc7597f965d114351648dd49.mp3"
+    },
+    {
+      "gitBlob": "509f772e4979af689a6c423478a1bb7ddad4fbe3",
+      "path": "assets/assets/audio/music/wink/arp.8f0bf5fa0dba176968091275358b1cc4.mp3"
+    },
+    {
+      "gitBlob": "a34a6b80cce26cae267a77d9c370477de751446a",
+      "path": "assets/assets/audio/music/wink/bass.bd5ffc5d937dc6ddc4d5eee2652fbeab.mp3"
+    },
+    {
+      "gitBlob": "766ee94cbbd8189500e9d7189f064bf14fae531a",
+      "path": "assets/assets/audio/music/wink/drums.d05533dec7ca67192ce5b3d4d8233a81.mp3"
+    },
+    {
+      "gitBlob": "ac25260578aaa9fdba8bfe4d6f6482cdbc8afda3",
+      "path": "assets/assets/audio/music/wink/end.7f58be5083833d029527345a93dfc90f.mp3"
+    },
+    {
+      "gitBlob": "482afea3100c9265bc4c9b2b8643b857a1373812",
+      "path": "assets/assets/audio/music/wink/ink.05246ff9ae14b6e765bcc39d2efd5c68.mp3"
+    },
+    {
+      "gitBlob": "5be1676e24ddc40b5057b45f1f95395bbd8f19ba",
+      "path": "assets/assets/audio/music/wink/top.94c9a73d6aaf2646a8342102f18d573c.mp3"
+    },
+    {
+      "gitBlob": "b0d8408e09c5e2a4dd136551c2f5213613a616fd",
+      "path": "assets/assets/audio/music/wink/tune.5fed9d49858e86c03f0d26c4e75ee09b.mp3"
+    },
+    {
+      "gitBlob": "b1f608f6b3842d766a098d59f1c8623de8ec4ab1",
+      "path": "assets/assets/audio/voices/files.de628f6e6c60dec846df9840eaa8db42.mp3"
+    },
+    {
+      "gitBlob": "5dfd5073e5ed9a2686fb4ae06118ddd41d463151",
+      "path": "assets/assets/audio/voices/goal.c32a9f6974978935f4e19d566c0e6e4e.mp3"
+    },
+    {
+      "gitBlob": "a86dc13695f9bb8754636c206620bfbc448eb21c",
+      "path": "assets/assets/audio/voices/mouse.ad5a36e526bc10981d6da81d0a85b15a.mp3"
+    },
+    {
+      "gitBlob": "62fa5cd47d0e35a716bcb04afd85eddd22c740c5",
+      "path": "assets/assets/audio/voices/saw.6eafb58f16a1ade9944ad322af753425.mp3"
+    },
+    {
+      "gitBlob": "ad434e50065406951978c8711f16c4261857f54e",
+      "path": "assets/assets/audio/voices/spikes.dde6e4b12fa51d713bd37342df038312.mp3"
+    },
+    {
+      "gitBlob": "e21af4dac6c15b4a6b553372fb706f838638eae5",
+      "path": "assets/assets/audio/voices/virus.e09bab02ea8528360d74ce7178e85e16.mp3"
+    },
+    {
+      "gitBlob": "0d3fe460349f74505307b20ece77a090f7fd56aa",
+      "path": "assets/assets/audio/voices/you.b4e9632e01cf09e79e878f38aec1eacd.mp3"
+    }
+  ]
+}

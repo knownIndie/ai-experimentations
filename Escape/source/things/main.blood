@@ -1,0 +1,231 @@
+// Faithful pure geometry, dangerous rectangles, activation metadata and body
+// interactions for Escape's additional computer programs. No host calls.
+// Host frame [x,y,width,height,seconds,stays,style,red,dx,dy,rise,notice,size,turn,spot]
+// absent optional values are NaN; use dflt for per-kind original defaults.
+const PI:f64=3.141592653589793
+const TAU:f64=6.283185307179586
+priv fn lo(a:f64,b:f64)->f64 {if a<b {a}else{b}}
+priv fn hi(a:f64,b:f64)->f64 {if a>b {a}else{b}}
+priv fn abs(x:f64)->f64 {std.f64.abs(x)}
+priv fn floor(x:f64)->f64 {std.f64.floor(x)}
+priv fn ceil(x:f64)->f64 {std.f64.ceil(x)}
+priv fn rnd(x:f64)->f64 {floor(x+0.5)}
+priv fn clip(x:f64)->f64 {hi(0.0,lo(1.0,x))}
+priv fn sq(x:f64)->f64 {x*x}
+priv fn ease(x:f64)->f64 {let v=clip(x);v*v*(3.0-2.0*v)}
+priv fn sin(x:f64)->f64 {std.f64.sin(x)}
+priv fn cos(x:f64)->f64 {std.f64.cos(x)}
+priv fn wave(x:f64)->f64 {0.5-0.5*cos(x*TAU)}
+priv fn hash(x:f64)->f64 {let v=sin(x*127.1+311.7)*43758.5453; v-floor(v)}
+priv fn wrap(x:f64,n:f64)->f64 {((x%n)+n)%n}
+priv fn count(w:f64,size:f64)->f64 {hi(1.0,rnd(w/size))}
+priv fn dflt(x:f64,fallback:f64)->f64 {if x!=x {fallback}else{x}}
+priv fn bit(x:bool)->f64 {if x {1.0}else{0.0}}
+priv fn push(mut a:[f64],v0:f64,v1:f64,v2:f64,v3:f64,v4:f64) {
+ let k=a[0].to_u64()*5+1
+ a[0]+=1.0
+ if k+4>=a.len(){return}
+ a[k]=v0;a[k+1]=v1;a[k+2]=v2;a[k+3]=v3;a[k+4]=v4
+}
+priv fn rect(mut a:[f64],l:f64,t:f64,r:f64,b:f64){push(mut a,l,t,r,b,0.0)}
+priv fn swing_angle(w:f64,h:f64,s:f64,t:f64,size:f64)->f64 {
+ std.f64.asin(lo(0.92,hi(0.0,(w-size)/2.0/hi(1.0,h))))*cos(t/s*TAU)
+}
+priv fn surprise_left(p:[f64])->f64 {
+ let wide=lo(dflt(p[12],90.0),p[2])
+ p[0]+(p[2]-wide)*dflt(p[14],hash(p[13]*7.7+3.1))
+}
+priv fn up_left(s:f64,stays:f64,t:f64)->f64 {
+ let at=(hi(0.0,t)+hi(0.0,s-0.7))%(s+stays)
+ if at<s {at-s}else{s+stays-at}
+}
+// 'part' numeric IDs and visitation order are identical to original.
+@export("escape_thing_pieces")
+pub fn escape_thing_pieces(kind:i32,p:[f64],since:f64,time:f64,mut a:[f64])->i32 {
+ if p.len()!=15 || a.len()==0 || kind<0 || kind>33{return -1}
+ a[0]=0.0
+ let x=p[0];let y=p[1];let w=p[2];let h=p[3];let s=p[4]
+ let st=p[6];let red=p[7];let r=bit(red!=0.0)
+ if kind==0 {
+   let levels=hi(1.0,rnd(h/40.0));let n=if st==2.0{levels*2.0-1.0}else{levels};let wide=w/n
+   for k in 0..n.to_u64(){let i=k.to_f64();let lvl=if st==0.0{i+1.0}else if st==1.0{levels-i}else{levels-abs(i-levels+1.0)}
+     push(mut a,i,x+i*wide,x+(i+1.0)*wide,y+h-lvl*40.0,0.0)}
+ }else if kind==1 {
+   let n=hi(2.0,rnd((w-64.0)/170.0)+1.0)
+   for k in 0..n.to_u64(){let i=k.to_f64();let l=x+(w-64.0)*i/(n-1.0)
+     push(mut a,i,l,l+64.0,y+rnd(hash(i*2.3+5.0)*h*0.4),bit(red==i+1.0))}
+ }else if kind==2 {push(mut a,0.0,x,x+w,y,r)}
+ else if kind==3 {
+   let n=hi(1.0,floor(h/92.0))
+   for k in 0..n.to_u64(){let i=k.to_f64();let top=i==n-1.0;let left=if top||i%2.0==0.0{0.0}else{0.5};let right=if top||i%2.0!=0.0{1.0}else{0.5}
+     push(mut a,i,x+w*left,x+w*right,y+h-(i+1.0)*92.0,0.0)}
+ }else if kind==4{
+   let n=count(w,104.0);let turn=floor(time/s);let left=s-(time-turn*s)
+   for k in 0..n.to_u64(){let i=k.to_f64();if (i+turn)%2.0==0.0||left<0.4{push(mut a,i,x+i*104.0+3.0,x+(i+1.0)*104.0-3.0,y,bit(red==i+1.0))}}
+ }else if kind==5 {
+   let n=count(w,106.0)
+   for k in 0..n.to_u64(){let i=k.to_f64();let l=x+(if n>1.0{(w-72.0)*i/(n-1.0)}else{0.0})
+     push(mut a,i,l,l+72.0,y+h*(1.0-hi(0.0,sin((time/s-i*0.14)*TAU))),bit(red==i+1.0))}
+ }else if kind==6 {
+   let a0=swing_angle(w,h,s,time,120.0);let cx=x+w/2.0+sin(a0)*h
+   push(mut a,0.0,cx-60.0,cx+60.0,y+cos(a0)*h,r)
+ }else if kind==7 {
+   let n=hi(2.0,2.0*ceil(h/100.0/2.0));let length=n*100.0
+   let dir=if st!=0.0{1.0}else{-1.0}
+   for k in 0..n.to_u64(){let i=k.to_f64();let moved=wrap(i*100.0+dir*(time/s)*100.0,length)
+     if moved<5.0||moved>lo(h,length-5.0){continue}
+     let l=x+(if i%2.0!=0.0{w*0.46}else{0.0})
+     push(mut a,i,l,l+w*0.54,y+moved,bit(red==i+1.0))}
+ }else if kind==8 {
+   let n=ceil(w/190.0)+1.0;let length=n*190.0;let dir=if st!=0.0{-1.0}else{1.0}
+   for k in 0..n.to_u64(){let i=k.to_f64();let moved=wrap(i*190.0+dir*(time/s)*190.0,length)
+     if moved>w-124.0||moved<3.0{continue}
+     push(mut a,i,x+moved,x+moved+124.0,y,bit(red==i+1.0))}
+ }else if kind==9 {push(mut a,0.0,x,x+w*(0.22+0.78*wave(time/s+0.5)),y,r)}
+ else if kind==10{
+   let n=count(w,62.0);let full=n*s+dflt(p[5],1.5);let at=if since<0.0{-1.0}else{since%(full+0.5+0.4)}
+   if at>=0.0&&clip((at-full+0.45)/0.45)<1.0{
+    for k in 0..n.to_u64(){let i=k.to_f64();let order=if i%4.0==1.0&&i+1.0<n{i+1.0}else if i%4.0==2.0{i-1.0}else{i}
+      if at-order*s>=0.45{push(mut a,i,x+i*62.0+1.0,x+(i+1.0)*62.0-1.0,y,bit(red==i+1.0))}}
+   }
+ }else if kind==11 {
+   let n=hi(2.0,rnd(h/40.0));let opens=n*0.09;let stays=dflt(p[5],2.5)
+   let at=if since<0.0{-1.0}else{since%(opens+stays+s)}
+   if at>=0.0&&at<=opens+stays{
+    let shown=lo(n,floor(at/0.09)+1.0)
+    for k in 0..shown.to_u64(){let i=k.to_f64()
+      push(mut a,i,x+w*(1.0-(i+1.6)/(n+0.6)),x+w,y+i*40.0,bit(red==i+1.0))}
+   }
+ }else if kind==12 {
+   let stays=dflt(p[5],1.6);let at=if since<0.0{0.0}else{since%(s+stays+0.7)}
+   let up=if at<s{ease((at-s+0.7)/0.7)}else{1.0-ease((at-s-stays)/0.35)}
+   push(mut a,0.0,x,x+w,y+h*(1.0-up),r)
+ }else if kind==13 {
+   let full=(hi(0.0,since)%(s+1.0))/s
+   if full<1.0{push(mut a,0.0,x,x+w*(0.3+0.7*clip(full)),y+h*sq(clip(full)),r)}
+ }else if kind==14 {
+   if since<0.45+0.85{let fall=if since<0.45{0.0}else{700.0*sq(since-0.45)}
+     push(mut a,0.0,x,x+w,y+fall,0.0)}
+ }else if kind==15 {
+   let at=since-0.25
+   let up=if since<0.0{0.0}else if at<s+1.4{ease(at/s)}else{1.0-ease((at-s-1.4)/s)}
+   let l=x+dflt(p[8],0.0)*up
+   push(mut a,0.0,l,l+w,y+dflt(p[9],0.0)*up,r)
+ }else if kind==16||kind==17 {push(mut a,0.0,x,x+w,y,0.0)}
+ a[0].to_i32()
+}
+
+@export("escape_thing_dangers")
+pub fn escape_thing_dangers(kind:i32,p:[f64],since:f64,mut a:[f64])->i32 {
+ if p.len()!=15 || a.len()==0 || kind<0 || kind>33{return -1}
+ a[0]=0.0
+ let x=p[0];let y=p[1];let w=p[2];let h=p[3];let s=p[4];let t=hi(0.0,since);let st=p[6]
+ if kind==20 {
+   if st==2.0{rect(mut a,x+5.0,y,x+w-5.0,y+h*0.8)}
+   else {
+    let n=count(w,40.0)
+    for k in 0..n.to_u64(){let i=k.to_f64()
+      let left=up_left(s,dflt(p[5],0.8),since)
+      let up=if st==0.0{if left>0.0{clip((0.08+left)/0.08)}else{0.0}}else if st==1.0{clip(1.9-abs(n-1.0-i-(t/s%1.0)*(n+5.0)+2.0))}else{1.0}
+      if up>0.3{rect(mut a,x+w*i/n+5.0,y+h*(1.0-up*0.85),x+w*(i+1.0)/n-5.0,y+h)}
+    }
+   }
+ }else if kind==21 {
+   let stays=dflt(p[5],1.0);let up=clip(since/0.07);let up=if since<0.0{0.0}else if stays>0.0{lo(up,clip((stays+0.07-since)/0.12+1.0))}else{up}
+   let l=surprise_left(p);let wide=lo(dflt(p[12],90.0),w)
+   if up>0.3{rect(mut a,l+5.0,y+h*(1.0-up*0.85),l+wide-5.0,y+h)}
+ }else if kind==22 {
+   let angle=t/s*TAU;let mx=x+w/2.0;let my=y+h/2.0
+   let wide=hi(0.0,w/2.0-34.0);let high=hi(0.0,h/2.0-34.0);let half=34.0*0.74
+   let cx=if st==0.0||st==1.0{mx+cos(angle)*wide}else{mx}
+   let cy=if st==0.0{y+h-14.0}else if st==1.0{my+sin(angle)*high}else{my-cos(angle)*high}
+   rect(mut a,cx-half,cy-half,cx+half,cy+half)
+ }else if kind==23 {
+   let stays=dflt(p[5],0.8);let left=up_left(s,stays,since)
+   let amount=if left>0.0{clip((stays-left)/0.07+0.3)}else{clip(1.0-(left+s)/lo(0.4,s/2.0))}
+   let high=h*amount
+   if high>6.0{rect(mut a,x+3.0,if st!=0.0{y+h-high}else{y},x+w-3.0,if st!=0.0{y+h}else{y+high})}
+ }else if kind==24 {
+   let n=count(w-46.0,118.0)+1.0
+   for k in 0..n.to_u64(){let i=k.to_f64();let high=h*clip(wave(t/s+i*0.37+0.2)*1.5-0.5)
+     if high>8.0{rect(mut a,x+i*118.0+3.0,y+h-high,x+i*118.0+46.0-3.0,y+h)}}
+ }else if kind==25 {
+   let lap=s+dflt(p[5],0.55);let at=t+s-0.7;let turn=floor(at/lap)
+   let high=turn%2.0==1.0;let inside=at-turn*lap
+   let left=if inside<s{inside-s}else{lap-inside}
+   if left>0.0{let top=if high{y}else{y+h-26.0};rect(mut a,x,top,x+w,top+12.0)}
+ }else if kind==26 {
+   let turn=floor(t/s);let at=t-turn*s
+   if at-s+0.3>0.0{for k in 0..count(w,56.0).to_u64(){let i=k.to_f64()
+      if (i+turn)%2.0==0.0&&hash(i*4.3+turn*9.1)<0.72{rect(mut a,x+i*56.0+6.0,y,x+(i+1.0)*56.0-6.0,y+h)}}}
+ }else if kind==27&&since>=0.0 {
+   let file=hi(0.0,ceil((since-h/330.0)/s))
+   while file*s<=since {
+    let l=x+hash(file*3.7+1.0)*hi(0.0,w-34.0);let top=y+(since-file*s)*330.0-34.0
+    rect(mut a,l+3.0,top,l+34.0-3.0,lo(y+h,top+34.0));file+=1.0
+   }
+ }else if kind==28&&since>=0.6 {
+   let far=((since-0.6)%s)*250.0
+   if far<=w/2.0-20.0{let a0=x+w/2.0-(far+10.0);let a1=x+w/2.0+(far+10.0)
+      rect(mut a,a0-10.0,y+h-30.0,a0+10.0,y+h);rect(mut a,a1-10.0,y+h-30.0,a1+10.0,y+h)}
+ }else if kind==29 {
+   let angle=swing_angle(w,h,s,t,56.0);let cx=x+w/2.0+sin(angle)*h;let cy=y+cos(angle)*h
+   rect(mut a,cx-21.0,cy-21.0,cx+21.0,cy+21.0)
+ }else if kind==30 {
+   let length=lo(w,h)/2.0-9.0;let n:u64=if st!=0.0{2}else{1}
+   for hand in 0..n{let angle=t/s*TAU+hand.to_f64()*PI
+     for k in 1..7{let i=k.to_f64();let cx=x+w/2.0+sin(angle)*length*i/6.0;let cy=y+h/2.0-cos(angle)*length*i/6.0
+      rect(mut a,cx-9.0,cy-9.0,cx+9.0,cy+9.0)}
+   }
+ }else if kind==31 {
+   let at=(t/s)%1.0;let left=at<0.5;let walked=clip((if left{at}else{at-0.5})/0.42)
+   let cx=x+(w-46.0)*(if left{1.0-walked}else{walked});let cy=y+h-30.0
+   rect(mut a,cx+4.0,cy+4.0,cx+46.0-4.0,cy+30.0)
+ }else if kind==32 {
+   let meets=(300.0+w/2.0)/332.0;let at=wrap((t-meets)/s+0.56/2.0,1.0)
+   let dive=at<0.56;let way=if dive{1.0-at/0.56}else{ease((at-0.56)/(1.0-0.56))}
+   let cx=x+(w-26.0)*way;let cy=y+(if dive{(h-26.0)*lo(1.0,sin(way*PI)*1.7)}else{0.0})
+   rect(mut a,cx,cy,cx+26.0,cy+26.0)
+ }else if kind==33 {
+   let at=(t+hi(0.0,s-1.0))%(s+0.8);let left=s-at
+   if left<=0.0{let far=-left*260.0
+      for k in 0..8{let angle=k.to_f64()/8.0*TAU;let cx=x+w/2.0+cos(angle)*far;let cy=y+h/2.0+sin(angle)*far
+        rect(mut a,cx-8.0,cy-8.0,cx+8.0,cy+8.0)}}
+ }
+ a[0].to_i32()
+}
+
+// meta: selectors 0 bottom, 1 touch lasts, 2 alternative start x.
+// Adapter exposes metadata functions only on original applicable variants.
+@export("escape_thing_meta")
+pub fn escape_thing_meta(kind:i32,p:[f64],mode:i32)->f64 {
+ if mode==0 {return p[1]+p[3]}
+ if mode==1 {if kind==14 {return 0.45+0.85+dflt(p[5],2.0)}; return 0.25+p[4]*2.0+1.4}
+ surprise_left(p)-dflt(p[11],130.0)
+}
+// Body [x,y,vy,onGround,standingOn,coyote,jumpCut,liftedAt,now].
+// return 1 for jump sound, 2 for ding, 0 for nothing; all state decisions here.
+@export("escape_thing_action")
+pub fn escape_thing_action(kind:i32,p:[f64],mut b:[f64])->i32 {
+ if p.len()!=15||b.len()!=9{return -1}
+ let x=p[0];let y=p[1];let w=p[2];let h=p[3];let s=p[4]
+ let on_top=b[3]!=0.0&&b[0]>x-8.0&&b[0]<x+w+8.0&&abs(b[1]-y)<4.0
+ if kind==16&&on_top {
+   b[2]=-std.f64.sqrt(2.0*1880.0*hi(20.0,dflt(p[10],300.0)));b[3]=0.0;b[4]=0.0;b[5]=0.0;b[6]=1.0;b[7]=b[8];return 1
+ }
+ if kind==17&&on_top {b[0]+=dflt(p[8],150.0)*(1.0/120.0)}
+ if kind==18 {
+   if b[0]<x||b[0]>x+w||b[1]<y||b[1]>y+h+4.0{return 0}
+   let room=clip((b[1]-y)/120.0)
+   if b[3]!=0.0{b[3]=0.0;b[4]=0.0;b[2]=-40.0}
+   let wish=-(1.0/s)*420.0*room
+   if b[2]>wish{b[2]=hi(wish,b[2]-4200.0*(1.0/120.0))}
+   b[6]=1.0
+ }
+ if kind==19 {
+   if b[0]+14.0>x+10.0&&b[0]-14.0<x+54.0-10.0&&b[1]>y+8.0&&b[1]-44.0<y+96.0 {
+     b[0]+=dflt(p[8],0.0);b[1]=lo(b[1],y+96.0)+dflt(p[9],0.0)-1.0;b[3]=0.0;b[4]=0.0;return 2
+   }
+ }
+ 0
+}

@@ -1,0 +1,125 @@
+// Per-room stage programming; the host asks for each step, then marshals the
+// published page data. No original JavaScript page.step runs in Blood mode.
+const DT:f64=1.0/120.0
+priv fn absn(a:f64)->f64 {if a<0.0{-a}else{a}}
+priv fn hi(a:f64,b:f64)->f64 {if a>b{a}else{b}}
+priv fn lo(a:f64,b:f64)->f64 {if a<b{a}else{b}}
+priv fn clip(a:f64,l:f64,h:f64)->f64 {if a<l{l}else if a>h{h}else{a}}
+priv fn age(now:f64,at:f64)->f64 {if at== -1.0{-1.0}else{now-at}}
+priv fn ease(a:f64)->f64 {let x=clip(a,0.0,1.0);x*x*(3.0-2.0*x)}
+priv fn contact(b:[f64],l:f64,t:f64,r:f64,d:f64)->bool { b[2]+11.0>l && b[2]-11.0<r && b[3]-3.0>t && b[3]-38.0<d }
+priv fn event(mut b:[f64],v:f64){for i in 40..54 {if b[i]==0.0 {b[i]=v;return}}}
+@export("escape_legacy_order")
+pub fn escape_legacy_order(page:i32,j:i32,state:i32)->i32 {
+    if state==0 {return 0}
+    // 1: narration, 2: shared hazards, 3: runaway key, 4: shared saves;
+    // numeric room op ids intentionally separate from the transport ABI.
+    if j==0 {return 1}
+    if j==1 {return 2}
+    if page==0 {if j==2{return 10};if j==3{return 3};if j==4{return 4}}
+    if page==1 {if j==2{return 11};if j==3{return 12};if j==4{return 3};if j==5{return 13}}
+    if page==2 {if j==2{return 14};if j==3{return 15};if j==4{return 16};if j==5{return 3};if j==6{return 4}}
+    if page==3 {if j==2{return 17};if j==3{return 18};if j==4{return 19};if j==5{return 20};if j==6{return 3};if j==7{return 4}}
+    if page==4 {if j==2{return 21};if j==3{return 22};if j==4{return 23}}
+    if page==5 {if j==2{return 24};if j==3{return 25}}
+    0
+}
+// Frame common 0 page,1 time,2/3 player XY,4/5 velocity,6 grounded,
+// 7 save,8 heading,9 clock. Local state/descriptor input in 10..39.
+// Result slots 30..39 and event list 40..53.
+@export("escape_legacy")
+pub fn escape_legacy(op:i32,mut b:[f64])->i32{
+    if b.len()<60 {return -1}
+    for i in 40..54 {b[i]=0.0}
+    let p=b[0]
+    let t=b[1]
+    let x=b[2]
+    let y=b[3]
+    let g=b[6]!=0.0
+    let a=b[10]
+    let c=b[11]
+    let d=b[12]
+    let f=b[13]
+    if op==0 {return if t>0.25{1}else{0}}
+    if op==1 {
+        let fly=a>0.0 && age(t,c)<1.2
+        b[30]=d;b[31]=f
+        if fly {let share=ease(age(t,c)/1.2);b[30]=b[14]+(d-b[14])*share;b[31]=b[15]+(f-b[15])*share-70.0*std.f64.sin(share*3.141592653589793);return 1};return 0
+    }
+    if op==2 {
+        if (p==0.0 && y<=1400.0)||(p==1.0 && y<=8200.0)||(p==3.0 && x<=5050.0) {return 0}
+        if a>0.0 && age(t,c)<1.2 {return 0}
+        if b[14]!=0.0 {if contact(b,d-24.0,f-54.0,d+24.0,f){event(mut b,1.0)}}
+        else if std.f64.hypot(x-d,y-f)<b[15] {if a>0.0{event(mut b,2.0)}else{event(mut b,3.0)};b[10]=a+1.0;b[11]=t;event(mut b,4.0)}
+    }else if op==3 {
+        if y>900.0 && y<1010.0 && x>1330.0 && a == -1.0{b[10]=t;event(mut b,5.0);event(mut b,6.0)}
+        let s=age(t,b[10])
+        if s>0.3 && c==0.0{b[11]=1.0;event(mut b,7.0)}
+        if s>2.6 && d==0.0{b[12]=1.0;event(mut b,8.0)}
+    }else if op==4 {b[30]=if c!=0.0{-c}else{a}}
+    else if op==5 {return if age(t,a)>0.3 && age(t,a)<2.6 {1}else{0}}
+    else if op==6 {
+        if b[14]==0.0 || absn(a-y)>600.0{return 0}
+        if d==d && y>a-330.0 && x>c-70.0 && x<f+70.0 && b[15]== -1.0 {b[15]=t;event(mut b,9.0);event(mut b,10.0)}
+        let s=age(t,b[15])
+        let l=if d!=d || s<0.0{c}else{c+(d-c)*ease(s/0.3)}
+        if y>a+5.0 && y-40.0<a+22.0 && (x-9.0<l || x+9.0>l+f-c){event(mut b,11.0)}
+    }else if op==7 {
+        if y<=700.0{return 0};let speed:f64=if a<y-1000.0{700.0}else{212.0}
+        b[10]=hi(a+DT*speed,y-1100.0)
+        if contact(b,-50.0,b[10]-200.0,1010.0,b[10]){event(mut b,12.0)}else{event(mut b,13.0)}
+    }else if op==8 {return if y>a-4.0{1}else{0}}
+    else if op==9 {let s=age(t,f);b[30]=if d!=d || s<0.0{a}else{a+(d-a)*ease(s/0.3)}}
+    else if op==10 {return if a>2480.0 && a<2600.0 && c>420.0 {1}else{0}}
+    else if op==11 {
+        let held=(x>2490.0 && x<2590.0 && y>436.0 && g)||c!=0.0
+        if held && a==440.0 {event(mut b,14.0)}
+        let rate:f64=if held{-420.0}else{1500.0};b[10]=clip(a+rate*DT,250.0,440.0)
+    }else if op==12 {return if a>4200.0 && a<4400.0 {1}else{0}}
+    else if op==13 {
+        if b[7]>=4.0 && a==0.0 && t>0.5 && f==f {b[10]=1.0;b[11]=t;b[12]=f;event(mut b,5.0);event(mut b,15.0)}
+        if b[12]==b[12] && age(t,b[11])>0.7 {b[30]=b[12];event(mut b,8.0);return 1}
+    }else if op==14 {
+        if a!= -1.0{return 0}
+        if b[7]>f {b[10]=-9.0}
+        else if g && absn(x-c)<26.0 && absn(y-d)<6.0 {b[10]=t;event(mut b,16.0)}
+    }else if op==15 {return if b[7]>=a && c>=d {1}else{0}}
+    else if op==16 {if contact(b,a-11.0,c-40.0,a+11.0,c){event(mut b,17.0)}}
+    else if op==17 {if t>1.3{event(mut b,18.0)};if b[7]>=2.0 && t>2.3{event(mut b,19.0)}}
+    else if op==18 {b[30]=if a == -1.0 {440.0}else{440.0-1100.0*ease((t-a)/0.35)}}
+    else if op==19 {return if absn(x-a+13.0)<9.0{1}else{0}}
+    else if op==20 {return if b[7]<=a && c == -1.0{1}else{0}}
+    else if op==21 {if a== -1.0 && absn(x-c+13.0)<9.0 && absn(d-c+13.0)<9.0 {event(mut b,16.0);return 1}}
+    else if op==22 {if absn(x-a)>560.0{event(mut b,20.0)}else if x>6390.0 && a>6390.0 && g && c!=0.0{event(mut b,1.0)}}
+    else if op==23 {let s=age(t,a);return if s>=0.0 && s<2.6{1}else{0}}
+    else if op==24 {
+        if a==5.0 {
+            if c== -1.0 {b[11]=t;event(mut b,21.0)}
+            if age(t,b[11])>1.2 && contact(b,726.0,386.0,774.0,440.0){event(mut b,1.0)}
+            return 1
+        }
+    }else if op==25 {
+        if t>a && c==0.0 {b[30]=clip(x+b[4]*(if d>1.0{0.22}else{0.0}),50.0,1450.0);b[31]=y-22.0;event(mut b,22.0);return 1}
+        if c!=0.0 && t-f>=0.6 {let period:f64=if d<1.0{1.667}else if d<2.0{1.55}else if d<3.0{1.4}else if d<4.0{1.25}else{1.1};b[30]=t+period-0.6;event(mut b,8.0);event(mut b,23.0);return 2}
+    }else if op==26 {let l=d*100.0;return if c+56.0>440.0 && l+100.0>a-56.0+12.0 && l<a+56.0-12.0{1}else{0}}
+    else if op==27 {if b[14]==0.0 && absn(a-d)<76.0 && absn(c-24.0-f)<78.0 {event(mut b,24.0);event(mut b,25.0);event(mut b,26.0);return 1}}
+    else if op==28 {if contact(b,a-56.0,c-56.0,a+56.0,c+56.0) {event(mut b,27.0)}}
+    else if op==29 {
+        if a<=0.0{return 0};let period:f64=if a>1.0{3.333}else{4.167}
+        let turns=t/period;let lap=turns-std.f64.trunc(turns/2.0)*2.0
+        let sx=if lap<1.0{-60.0+1620.0*lap}else{1560.0-1620.0*(lap-1.0)};b[30]=sx;b[31]=if a>1.0{418.0}else{426.0}
+        if t>1.0 && contact(b,sx-26.0,392.0,sx+26.0,450.0){event(mut b,28.0)};return 1
+    }else if op==30 {
+        if p==0.0{b[30]=clip(x-(if a<0.0{620.0}else{330.0}),-140.0,1160.0);b[31]=y-(if g || b[5]<300.0{410.0}else{360.0})}
+        else if p==1.0{b[30]=0.0;b[31]=lo(8250.0,y-(if g{250.0}else{165.0}))}
+        else if p==2.0{b[30]=clip(x-330.0+b[8]*0.25,-60.0,4040.0);b[31]= -hi(0.0,370.0-y)*0.25}
+        else if p==3.0{b[30]=clip(x-430.0+b[8]*0.3,-60.0,5240.0);b[31]=lo(0.0,y-330.0)*0.92}
+        else if p==4.0{b[30]=clip((x+a)/2.0-360.0+b[8]*0.2,-60.0,6000.0);b[31]=0.0}
+        else {b[30]=clip(x-480.0,-60.0,600.0);b[31]=lo(0.0,(y-330.0)*0.5)}
+    }else if op==31 {
+        if p==0.0{let row=clip(std.f64.floor((y-300.0)/280.0),0.0,4.0);let frac=x/2000.0;let along=if row==1.0||row==3.0{1.0-frac}else{frac};b[30]=(row+along)/5.0*(if a>0.0{1.0}else{0.92})}
+        else if p==1.0{b[30]=(y-300.0)/8260.0}else if p==2.0{b[30]=x/4520.0}else if p==3.0{b[30]=x/5860.0}
+        else if p==4.0{b[30]=lo(x,a)/6420.0}else{b[30]=(a+c)/6.0}
+    }else if op==32 {b[30]=if c!=0.0 && !g{225.0}else{430.0};return if y>=8500.0{1}else{0}}
+    0
+}

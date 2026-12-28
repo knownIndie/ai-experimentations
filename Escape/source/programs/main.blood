@@ -1,0 +1,157 @@
+// Living program collision geometry. Inputs are IEEE-754 JS-number slots.
+// No objects or allocations cross a game tick. Output is a count followed by
+// flat rows [part, left, right, top, red] or [left, right, top, bottom, unused].
+priv fn lo(a:f64,b:f64)->f64 { if a<b {a} else {b} }
+priv fn hi(a:f64,b:f64)->f64 { if a>b {a} else {b} }
+priv fn clip(x:f64)->f64 { hi(0.0,lo(1.0,x)) }
+priv fn smooth(x:f64)->f64 { let t=clip(x); t*t*(3.0-2.0*t) }
+priv fn modulo(x:f64,y:f64)->f64 { x % y }
+priv fn bit(x:bool)->f64 { if x {1.0} else {0.0} }
+priv fn wave(x:f64)->f64 { 0.5-0.5*std.f64.cos(x*3.141592653589793*2.0) }
+priv fn seeded(x:f64)->f64 { let z=std.f64.sin(x*127.1+311.7)*43758.5453; z-std.f64.floor(z) }
+priv fn zig(x:f64)->f64 {1.0-std.f64.abs(1.0-modulo(modulo(x,1.0)+1.0,1.0)*2.0)}
+priv fn row(mut a:[f64],p:f64,l:f64,r:f64,t:f64,b:f64) {
+ let i=a[0].to_u64()*5+1
+ a[0]+=1.0
+ if i+4 >= a.len(){ return }
+ a[i]=p; a[i+1]=l; a[i+2]=r; a[i+3]=t; a[i+4]=b
+}
+priv fn amount_written(p:[f64],elapsed:f64)->f64 {
+ chars_at(p[18],p[4],p[6],elapsed)
+}
+priv fn typing(p:[f64],t:f64,mut a:[f64]) {
+ if t<0.0 {return}
+ let count=amount_written(p,t); let l=p[0]; let offset=0.0
+ for idx in 19..p.len() {
+   let i=(idx-19).to_f64(); let w=p[idx]; let visible=lo(w,count-offset)
+   if visible>0.0 && !(p[5]>0.0 && t>(offset+w)*p[4]+p[5]) {
+     row(mut a,i,l-9.0,l+visible*p[16]+9.0,p[1]-i*p[15],bit(p[11]==i+1.0))
+   }
+   l+=w*p[16]+p[17]; offset+=w+1.0
+ }
+}
+priv fn music_height(i:f64,time:f64,style:f64,n:f64)->f64 {
+ let beat=60.0/144.0; let r=time/(8.0*beat)
+ if style==1.0 {return 0.22+0.78*wave(r-i*0.09)}
+ if style==2.0 {
+   let u=if n>1.0 { i/(n-1.0) } else {0.0}
+   return 0.22+0.78*(u+(1.0-2.0*u)*smooth(wave(r/2.0)*2.0-0.5))
+ }
+ if style==3.0 {return 0.22+0.78*wave(r+modulo(i,2.0)/2.0)}
+ if style==4.0 {
+   let phase=modulo(time/(beat*4.0),1.0)
+   let sunk=if phase<0.1 {1.0-smooth(phase/0.1)} else {(phase-0.1)/0.9}
+   return 0.22+0.78*(1.0-sunk)*(0.86+0.14*seeded(i+3.0))
+ }
+ 0.22+0.78*wave(r+seeded(i+3.0))
+}
+@export("escape_pieces")
+pub fn escape_pieces(kind:i32,p:[f64],since:f64,time:f64,mut a:[f64])->i32 {
+ if p.len()<19 || a.len()<1 {return -1}
+ a[0]=0.0
+ let x=p[0]; let y=p[1]; let w=p[2]; let h=p[3]; let s=p[4]
+ let stays=p[5]; let red=p[11]; let danger=bit(red>0.0)
+ if kind==0 {typing(p,since,mut a)}
+ else if kind==1 {
+   let delay=if p[8]<1.0 {stays} else {0.0}
+   let done=s+delay
+   let loops=p[7]!=0.0 && since>=0.0
+   let t=if loops {modulo(since,done+p[7]+0.7+3.0)} else {since}
+   let closed=loops && clip((t-done-p[7])/0.7)>0.0
+   let f=if t<0.0 {0.0} else if t<p[8]*s {t/s} else {clip(hi(p[8],(t-stays)/s))}
+   if closed {row(mut a,1.0,x+w-64.0,x+w,y,danger)} else if f>0.02 {row(mut a,0.0,x,x+w*f,y,danger)}
+ } else if kind==2 {
+   let visible=h/42.0; let written=visible+hi(0.0,since)/s
+   let i=hi(0.0,std.f64.ceil(written-visible))
+   while i<written {
+     let top=y+h-(written-i)*42.0
+     let j=modulo(i,4.0)
+     let f=if j==0.0 {0.96} else if j==1.0 {0.7} else if j==2.0 {0.86} else {0.58}
+     if top>=y-0.01 {row(mut a,i,x,x+w*f,top,bit(red>0.0 && modulo(i,red)==red-1.0))}
+     i+=1.0
+   }
+ } else if kind==3 || kind==8 {
+   if kind==8 || (since>=0.0 && modulo(since,stays+s)<stays) {row(mut a,0.0,x,x+w,y,danger)}
+ } else if kind==4 {
+   let u=wave(time/s); let l=x+p[9]*u
+   row(mut a,0.0,l,l+w,y+p[10]*u,danger)
+ } else if kind==5 {
+   let n=hi(1.0,std.f64.floor(w/58.0)); let tick=std.f64.floor(time/((60.0/144.0)*4.0))
+   let active=if red==0.0 {-1.0} else if p[14]==0.0 {red-1.0} else {modulo(red-1.0+tick,n)}
+   for k in 0..n.to_u64() {
+     let i=k.to_f64();let l=x+i*58.0
+     row(mut a,i,l+2.0,l+58.0-2.0,y+h*(1.0-music_height(i,time,p[13],n)),bit(active==i))
+   }
+ } else if kind==6 {
+   let round=std.f64.floor(hi(0.0,since)/s);let at=since-round*s
+   let f=if since<0.0 {0.0} else if modulo(round,2.0)==1.0 {1.0-smooth((at-s+0.9)/0.9)} else {smooth((at-s+0.9)/0.9)}
+   let n=hi(2.0,std.f64.floor(h/42.0))
+   for k in 0..n.to_u64() {
+     let i=k.to_f64()
+     if p[12]!=0.0 && i!=lo(p[12],n)-1.0 {continue}
+     let r=if p[12]!=0.0 {1.0} else {1.0-(0.5*i)/(n-1.0)}
+     row(mut a,i,x,x+w*r,y+(i+(n-1.0-i*2.0)*f)*42.0,bit(red==i+1.0))
+   }
+ } else if kind==7 {
+   let t=hi(0.0,since);let lap=std.f64.floor(t/(s+1.1));let f=clip((t-lap*(s+1.1))/s)
+   if f<1.0 {let l=x+p[9]*f;row(mut a,lap,l,l+w,y+p[10]*f,danger)}
+ } else if kind==9 {
+   let n=hi(1.0,std.f64.floor(w/62.0));let turn=if since<0.0 {-1.0} else {std.f64.floor(since/s)}
+   for k in 0..n.to_u64() {
+     let i=k.to_f64()
+     if turn>=0.0 && modulo(i+turn,2.0)==0.0 && seeded(i*7.7+turn*3.3)<0.75 {continue}
+     row(mut a,i,x+i*62.0+1.0,x+(i+1.0)*62.0-1.0,y,bit(red==i+1.0))
+   }
+ } else if kind==10 {
+   let n=hi(1.0,std.f64.floor(w/120.0+0.5))
+   for k in 0..n.to_u64() {
+      let i=k.to_f64()
+      if since<0.0 || stays+i*s-modulo(since,stays+n*s+1.2)>0.0 {
+         row(mut a,i,x+i*120.0,x+(i+1.0)*120.0-8.0,y,bit(red==i+1.0))
+      }
+   }
+ } else if kind==11 {
+   for k in 0..6 {
+     let i=k.to_f64();let angle=(time/s+i/6.0)*3.141592653589793*2.0
+     let cx=x+w/2.0+std.f64.cos(angle)*(w-66.0)/2.0
+     row(mut a,i,cx-33.0,cx+33.0,y+h/2.0+std.f64.sin(angle)*h/2.0,bit(red==i+1.0))
+   }
+ } else if kind==12 && since>=0.0 {
+   let v=(w+std.f64.floor(w/144.0)*h)/s;let period=s+360.0/v+0.8;let turn=std.f64.floor(since/period)
+   let head=(since-turn*period)*v
+   for k in 0..10 {
+      let i=k.to_f64();let d=head-i*36.0
+      if d<0.0 {break}
+      let n=std.f64.floor(d/(144.0+h));let at=d-n*(144.0+h);let climb=hi(0.0,at-144.0)
+      let l=x+n*144.0+lo(at,144.0)
+      let top=if modulo(n,2.0)!=0.0 {y+climb} else {y+h-climb}
+      if l<=x+w-36.0 {row(mut a,i+modulo(turn,2.0)*10.0,l,l+36.0-2.0,top,bit(red==i+1.0))}
+   }
+ } else if kind<0 || kind>16 {return -2}
+ a[0].to_i32()
+}
+@export("escape_dangers")
+pub fn escape_dangers(kind:i32,p:[f64],since:f64,mut a:[f64])->i32 {
+ if p.len()<19 || a.len()<1 {return -1}
+ a[0]=0.0
+ let x=p[0];let y=p[1];let w=p[2];let h=p[3];let s=p[4];let t=hi(0.0,since)
+ if kind==13 {
+    let l=x+(w-10.0)*wave(t/s+0.5)
+    row(mut a,l,y,l+10.0,y+h,0.0)
+ } else if kind==14 {
+    let phase=modulo(t+hi(0.0,s-0.65),s+p[5])
+    if phase>=s && s+p[5]-phase>0.0 {row(mut a,x,y,x+w,y+h,0.0)}
+ } else if kind==15 {
+    let l=x+(w-50.0)*zig(t/s+0.5);let top=y+(h-50.0)*zig(t/(s*0.62)+0.88)
+    row(mut a,l,top,l+50.0,top+50.0,0.0)
+ } else if kind==16 && since>=0.0 {
+    let i=hi(0.0,std.f64.ceil((t-w/300.0)/s))
+    while i*s<=t {
+       let l=x+w-(t-i*s)*300.0
+       let top=if modulo(i,2.0)==1.0 && seeded(i*5.1+2.0)<0.8 {y} else {y+h-28.0-4.0}
+       row(mut a,l,top,l+40.0,top+28.0,0.0)
+       i+=1.0
+    }
+ } else if kind<0 || kind>16 {return -2}
+ a[0].to_i32()
+}

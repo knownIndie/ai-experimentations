@@ -1,0 +1,177 @@
+// One reusable f64 frame. The adapter supplies authoring data; this module decides
+// actions, contact, timers and platform geometry, including the crossing tick.
+const K: u64 = 0
+const FR: u64 = 1
+const TO: u64 = 2
+const MD: u64 = 3
+const Y: u64 = 4
+const IDX: u64 = 5
+const NOTICE: u64 = 6
+const AT: u64 = 7
+const UP: u64 = 8
+const HEARD: u64 = 9
+const AGAIN: u64 = 10
+const X: u64 = 11
+const BY: u64 = 12
+const GR: u64 = 13
+const ON: u64 = 14
+const NOW: u64 = 15
+const FOOT: u64 = 16
+const PI: f64 = 3.141592653589793
+priv fn absn(x: f64) -> f64 { if x < 0.0 { -x } else { x } }
+priv fn low(x: f64,y: f64) -> f64 { if x < y { x } else { y } }
+priv fn high(x: f64,y: f64) -> f64 { if x > y { x } else { y } }
+priv fn sq(x: f64) -> f64 { x*x }
+priv fn elapsed(now: f64, mark: f64) -> f64 { if mark == -1.0 { -1.0 } else { now - mark } }
+priv fn hit(x: f64,y: f64,l: f64,t: f64,r: f64,b: f64,p: f64) -> bool {
+    x+14.0-p>l && x-14.0+p<r && y-p>t && y-44.0+2.0*p<b
+}
+priv fn hurts(b: [f64],l: f64,t: f64,r: f64,bot: f64) -> bool { hit(b[X],b[BY],l,t,r,bot,3.0) }
+priv fn standing(b: [f64],l: f64,r: f64) -> bool { hurts(b,l+12.0,b[Y]-4.0,r-12.0,b[Y]+1.0) }
+priv fn emit(mut b: [f64], a: f64) {
+    // Enforce a fixed, bounded event queue, no per-tick allocations.
+    for i in 18..25 { if b[i] == 0.0 { b[i] = a; return } }
+}
+priv fn trigger(mut b: [f64],a: f64) -> bool {
+    if b[AT] != -1.0 { return false }
+    b[AT] = b[NOW]
+    emit(mut b,a)
+    true
+}
+priv fn once(mut b: [f64],slot: u64,a: f64) -> bool {
+    if b[slot] != 0.0 { return false }
+    b[slot] = 1.0
+    emit(mut b,a)
+    true
+}
+priv fn lean(age: f64) -> f64 {
+    if age < 0.0 { return 0.0 }
+    if age < 0.3 { return std.f64.sin(age*62.0)*0.05+0.05 }
+    low(PI/2.0, 0.05 + sq((age-0.3)/0.22)*(PI/2.0))
+}
+priv fn top_floor(s: f64, y: f64) -> f64 { low(y-64.0,y-560.0+sq(high(0.0,s-0.1))*9000.0) }
+priv fn lean_age(b: [f64],s: f64) -> f64 { if b[UP] == -1.0 { -1.0 } else { b[AT]+s-b[UP] } }
+priv fn weight(mut b: [f64],s: f64) {
+    let l = b[FR]+12.0
+    let r = b[TO]-12.0
+    let y = b[Y]
+    if b[X] > b[FR]-150.0 { let _ = trigger(mut b,4.0) }
+    if s < 0.0 { return }
+    let t = top_floor(s,y)
+    if t < y-64.0 {
+        if hurts(b,l,t,r,t+64.0) { emit(mut b,31.0) }
+        return
+    }
+    if once(mut b,HEARD,5.0) { emit(mut b,12.0) }
+    if b[UP] == -1.0 {
+        if b[X] > l-130.0 && b[X] < l && s >= 0.1+std.f64.sqrt(496.0/9000.0)+0.12 { b[UP]=b[NOW]; emit(mut b,4.0) }
+        return
+    }
+    let a = lean(lean_age(b,s))
+    if a >= PI/2.0 {
+        if b[AGAIN] == 0.0 { emit(mut b,12.0) }
+        let _ = once(mut b,AGAIN,5.0)
+    } else if a > 0.5 && hurts(b,l-64.0*std.f64.sin(a),y-(r-l),l,y) { emit(mut b,31.0) }
+}
+priv fn drop_fraction(s: f64) -> f64 {
+    if s < 0.35 { return 0.0 }
+    if s < 0.6 { return sq((s-0.35)/0.25) }
+    if s < 1.9 { return 1.0 }
+    high(0.0,1.0-(s-1.9)/0.4)
+}
+@export("escape_trap")
+pub fn escape_trap(mut b: [f64]) -> i32 {
+    if b.len() < 25 { return -1 }
+    for i in 18..25 { b[i]=0.0 }
+    let k=b[K]
+    let l=b[FR]
+    let r=b[TO]
+    let m=b[MD]
+    let y=b[Y]
+    let x=b[X]
+    let now=b[NOW]
+    let s=elapsed(now,b[AT])
+    if absn(x-l)>470.0 { return 0 }
+    let mouse = k==0.0 || k==2.0 || k==4.0 || k==6.0 || k==8.0 || k==10.0
+    if mouse && x>l-380.0 && x<r && trigger(mut b,1.0) { emit(mut b,2.0) }
+    if k==0.0 || k==4.0 {
+        if s>=0.75 { let _=once(mut b,HEARD,3.0) }
+        if k==4.0 {
+            if x>l-105.0 && b[UP]==-1.0 { b[UP]=now; emit(mut b,6.0) }
+            if (elapsed(now,b[UP])>0.12 && hurts(b,l+14.0,y-40.0,r-14.0,y)) || (s>0.75+0.08 && hurts(b,r+90.0,y-40.0,r+140.0,y)) { emit(mut b,30.0) }
+        }
+    } else if k==1.0 {
+        if b[FOOT]!=0.0 {
+            if x>b[NOTICE]-105.0 { let _=trigger(mut b,6.0) }
+            if s>0.12 && hurts(b,l+14.0,y-40.0,r-14.0,y) { emit(mut b,30.0) }
+        }
+    } else if k==2.0 {
+        if s>=0.5 { let _=once(mut b,HEARD,7.0) }
+        if s>=2.3 { let _=once(mut b,AGAIN,3.0) }
+    } else if k==3.0 { weight(mut b,s) }
+    else if k==5.0 || k==11.0 {
+        if (k==5.0 && b[GR]!=0.0 && b[ON]==2000.0+b[IDX]) || (k==11.0 && b[GR]==0.0 && x>l-120.0 && x<r) { let _=trigger(mut b,8.0) }
+    } else if k==6.0 {
+        if s>=0.35 { let _=once(mut b,HEARD,4.0) }
+        let h=y-290.0+264.0*drop_fraction(s)
+        if hurts(b,m-46.0,h-46.0,m+46.0,h+46.0) { emit(mut b,32.0) }
+    } else if k==7.0 {
+        if hurts(b,l-6.0,y-215.0,r+6.0,y-62.0) { emit(mut b,32.0) }
+    } else if k==9.0 {
+        if hurts(b,l,y-290.0,r,y-137.0) { emit(mut b,32.0) }
+    } else if k==10.0 {
+        if s>=0.5 { let _=once(mut b,HEARD,5.0) }
+        if s>=2.1 { let _=once(mut b,AGAIN,3.0) }
+        if s>=0.5 && s<2.1 && hurts(b,l+28.0,y-700.0,r-28.0,y) { emit(mut b,33.0) }
+    } else if k==12.0 {
+        if x>l-330.0 { let _=trigger(mut b,4.0) }
+        if s>0.55 && standing(b,l,r) { emit(mut b,34.0) }
+    } else if k==13.0 {
+        let a=l+(r-l-84.0)*(0.5+0.5*std.f64.cos((now/2.8)*PI*2.0))
+        if standing(b,a,a+84.0) { emit(mut b,34.0) }
+    } else if k==14.0 {
+        if b[UP]==-1.0 {
+            if b[GR]!=0.0 && b[ON]==2000.0+b[IDX] { b[UP]=now; emit(mut b,4.0) }
+        } else if elapsed(now,b[UP])>2.6 { b[UP]=-1.0 }
+        else if elapsed(now,b[UP])>0.7 && standing(b,l,r) { emit(mut b,34.0) }
+    } else if k==15.0 {
+        if x>l-230.0 { let _=trigger(mut b,9.0) }
+        if s<0.6 && standing(b,l,r) { emit(mut b,34.0) }
+    } else if k>=16.0 {
+        if x>l-400.0 { let _=trigger(mut b,10.0) }
+        if k==16.0 && s>=0.0 && standing(b,l,r) { emit(mut b,35.0) }
+        if k==17.0 {
+            if b[UP]==-1.0 && b[GR]!=0.0 && b[BY]==y && x>l+4.0 && x<m { b[UP]=now; emit(mut b,7.0) }
+            if s>=0.0 && standing(b,m,r) { emit(mut b,35.0) }
+        }
+        if k==18.0 && hurts(b,m-15.0,378.0,m+15.0,440.0) { let _=once(mut b,HEARD,11.0); emit(mut b,36.0) }
+    }
+    0
+}
+@export("escape_floor")
+pub fn escape_floor(k: i32,s: f64) -> bool { (k==0 && s>0.75) || ((k==5 || k==11) && s>0.1) }
+@export("escape_pretend")
+pub fn escape_pretend(k: i32,s: f64,up: f64) -> bool { k==17 && up == -1.0 && (s<0.0 || s>0.5) }
+@export("escape_deal")
+pub fn escape_deal(n: i32,index: i32,attempt: i32) -> i32 {
+    if n<=0 { return -1 }
+    let stride: i32=if index%3==0 {5} else if index%3==1 {7} else {1}
+    (index*5+attempt*stride)%n
+}
+@export("escape_trap_solid")
+pub fn escape_trap_solid(mut b: [f64],s: f64) -> bool {
+    if b.len()<25 { return false }
+    let l=b[FR]+12.0
+    let r=b[TO]-12.0
+    let y=b[Y]
+    if b[K]==2.0 && s>=0.5 && s<2.3 {
+        b[18]=4000.0+b[IDX]; b[19]=b[FR]-22.0; b[20]=b[TO]+22.0; b[21]=y-86.0; b[22]=y
+        return true
+    }
+    if b[K]!=3.0 || s<0.0 || top_floor(s,y)<y-64.0 { return false }
+    let a=lean(lean_age(b,s))
+    b[18]=3000.0+b[IDX]; b[22]=y
+    if a<0.5 { b[19]=l; b[20]=r; b[21]=y-64.0; return true }
+    if a>=PI/2.0 { b[19]=l-64.0; b[20]=l; b[21]=y-(r-l); return true }
+    false
+}

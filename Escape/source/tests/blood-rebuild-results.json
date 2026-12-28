@@ -1,0 +1,365 @@
+{
+  "compiler": "blood 0.0.25 (store vintage #e480e909)",
+  "clang": "Android (12285214, +pgo, +bolt, +lto, +mlgo, based on r522817b) clang version 18.0.2 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)",
+  "linker": "LLD 18.0.2",
+  "target": "wasm32-unknown-unknown",
+  "emit": "cdylib",
+  "comparedShipped": true,
+  "modules": {
+    "movement": {
+      "sources": {
+        "course.blood": "c6dc9368b278d969a8d7a87cbfe2ab3860422d63c403374beeb4feb4fc5e6fe1",
+        "main.blood": "aa37fe36f7baa990ca93bfd0aaff6c512fb8ff8a067774cd4eca4db7a5190f90",
+        "package.blood": "a2cd826975d4d5b5d5bfbc304f5f46eff9717416f907e0b343cf4e92f2b0536a",
+        "stage.blood": "28db57b65e0dbb5391c0320d4851c4dbd2afdb2eff140664808f21dc4b0176b0"
+      },
+      "sha256": "d59945f9cc28a1d26fecc32d42c472ecfe53ac4c54c3d72b69c307ead50f1711",
+      "bytes": 10789,
+      "repeatedBuildsEqual": true,
+      "checkPassed": true,
+      "lintPassed": true,
+      "shippedSha256": "d59945f9cc28a1d26fecc32d42c472ecfe53ac4c54c3d72b69c307ead50f1711",
+      "ffiSymbols": [
+        "escape_camera",
+        "escape_course_box",
+        "escape_course_camera",
+        "escape_course_resume",
+        "escape_floor_watch",
+        "escape_misc",
+        "escape_mood",
+        "escape_move",
+        "escape_region",
+        "escape_say",
+        "escape_stage_event",
+        "escape_stage_heading",
+        "escape_stage_tick",
+        "escape_touches"
+      ],
+      "exports": [
+        {
+          "name": "memory",
+          "kind": "memory"
+        },
+        {
+          "name": "__wasm_call_ctors",
+          "kind": "function"
+        },
+        {
+          "name": "blood_alloc",
+          "kind": "function"
+        },
+        {
+          "name": "blood_free",
+          "kind": "function"
+        },
+        {
+          "name": "__blood_last_trap_ptr",
+          "kind": "function"
+        },
+        {
+          "name": "escape_camera",
+          "kind": "function"
+        },
+        {
+          "name": "escape_course_box",
+          "kind": "function"
+        },
+        {
+          "name": "escape_course_camera",
+          "kind": "function"
+        },
+        {
+          "name": "escape_course_resume",
+          "kind": "function"
+        },
+        {
+          "name": "escape_floor_watch",
+          "kind": "function"
+        },
+        {
+          "name": "escape_misc",
+          "kind": "function"
+        },
+        {
+          "name": "escape_mood",
+          "kind": "function"
+        },
+        {
+          "name": "escape_move",
+          "kind": "function"
+        },
+        {
+          "name": "escape_region",
+          "kind": "function"
+        },
+        {
+          "name": "escape_say",
+          "kind": "function"
+        },
+        {
+          "name": "escape_stage_event",
+          "kind": "function"
+        },
+        {
+          "name": "escape_stage_heading",
+          "kind": "function"
+        },
+        {
+          "name": "escape_stage_tick",
+          "kind": "function"
+        },
+        {
+          "name": "escape_touches",
+          "kind": "function"
+        }
+      ],
+      "imports": []
+    },
+    "programs": {
+      "sources": {
+        "lifecycle.blood": "042051386744dd9312032db3af3bed6b421e40809ade2cd0dd6fc93f73ce0698",
+        "main.blood": "b53015a21e93ec5268693a16990af6152ddfa9fa32b8cfd58d318bcca579dc1f",
+        "package.blood": "8bc79c18266c00eaa3fc4e61493ecdd2e7c31b4abf929daadba6c895ba88f1f9"
+      },
+      "sha256": "70c352754b2a579e0e622ba8826fe0a263584d0d49cb42fdbf55dcb24f14a47d",
+      "bytes": 18619,
+      "repeatedBuildsEqual": true,
+      "checkPassed": true,
+      "lintPassed": true,
+      "shippedSha256": "70c352754b2a579e0e622ba8826fe0a263584d0d49cb42fdbf55dcb24f14a47d",
+      "ffiSymbols": [
+        "escape_dangers",
+        "escape_pack_solids",
+        "escape_pieces",
+        "escape_prepare",
+        "escape_retry_turn"
+      ],
+      "exports": [
+        {
+          "name": "memory",
+          "kind": "memory"
+        },
+        {
+          "name": "__wasm_call_ctors",
+          "kind": "function"
+        },
+        {
+          "name": "blood_alloc",
+          "kind": "function"
+        },
+        {
+          "name": "blood_free",
+          "kind": "function"
+        },
+        {
+          "name": "__blood_last_trap_ptr",
+          "kind": "function"
+        },
+        {
+          "name": "escape_dangers",
+          "kind": "function"
+        },
+        {
+          "name": "escape_pack_solids",
+          "kind": "function"
+        },
+        {
+          "name": "escape_pieces",
+          "kind": "function"
+        },
+        {
+          "name": "escape_prepare",
+          "kind": "function"
+        },
+        {
+          "name": "escape_retry_turn",
+          "kind": "function"
+        }
+      ],
+      "imports": []
+    },
+    "traps": {
+      "sources": {
+        "course.blood": "2dd1989427eb841d9dafd65fa8284bf3ecff283bbdeb823aca8cc0dc121e2eae",
+        "hazards.blood": "5031d6e4124991d8a0f189d6fd7fddc3ef130be40ff6aeb5f39fe8168c51a5b1",
+        "main.blood": "199cbe3a03c584a748eb85bb9ca1553414514d14c056c598700414e44d6a6abf",
+        "package.blood": "eca16cc0be43b0d5891f219ca8e0b79546f88ebd31de2b6878ed1b777868dedb"
+      },
+      "sha256": "0766986f0a9814a2544b68704f934a66d88f7c50871c932986534170dc7d3473",
+      "bytes": 23960,
+      "repeatedBuildsEqual": true,
+      "checkPassed": true,
+      "lintPassed": true,
+      "shippedSha256": "0766986f0a9814a2544b68704f934a66d88f7c50871c932986534170dc7d3473",
+      "ffiSymbols": [
+        "escape_course",
+        "escape_deal",
+        "escape_floor",
+        "escape_hazard",
+        "escape_piece",
+        "escape_pretend",
+        "escape_trap",
+        "escape_trap_solid"
+      ],
+      "exports": [
+        {
+          "name": "memory",
+          "kind": "memory"
+        },
+        {
+          "name": "__wasm_call_ctors",
+          "kind": "function"
+        },
+        {
+          "name": "blood_alloc",
+          "kind": "function"
+        },
+        {
+          "name": "blood_free",
+          "kind": "function"
+        },
+        {
+          "name": "__blood_last_trap_ptr",
+          "kind": "function"
+        },
+        {
+          "name": "escape_course",
+          "kind": "function"
+        },
+        {
+          "name": "escape_deal",
+          "kind": "function"
+        },
+        {
+          "name": "escape_floor",
+          "kind": "function"
+        },
+        {
+          "name": "escape_hazard",
+          "kind": "function"
+        },
+        {
+          "name": "escape_piece",
+          "kind": "function"
+        },
+        {
+          "name": "escape_pretend",
+          "kind": "function"
+        },
+        {
+          "name": "escape_trap",
+          "kind": "function"
+        },
+        {
+          "name": "escape_trap_solid",
+          "kind": "function"
+        }
+      ],
+      "imports": []
+    },
+    "things": {
+      "sources": {
+        "main.blood": "cc97f97448d2e8c0275c9e2e19e12b03d5c932e2dbd009a80eeecc334d07161f",
+        "package.blood": "ce51b17cb9744cd876eee6dd06af98164c1c277459385073549a4354d663657f"
+      },
+      "sha256": "b7477bcaa6a34773e0366b7499ea1954a1f766e35961acf37de9915e7edd591e",
+      "bytes": 24697,
+      "repeatedBuildsEqual": true,
+      "checkPassed": true,
+      "lintPassed": true,
+      "shippedSha256": "b7477bcaa6a34773e0366b7499ea1954a1f766e35961acf37de9915e7edd591e",
+      "ffiSymbols": [
+        "escape_thing_action",
+        "escape_thing_dangers",
+        "escape_thing_meta",
+        "escape_thing_pieces"
+      ],
+      "exports": [
+        {
+          "name": "memory",
+          "kind": "memory"
+        },
+        {
+          "name": "__wasm_call_ctors",
+          "kind": "function"
+        },
+        {
+          "name": "blood_alloc",
+          "kind": "function"
+        },
+        {
+          "name": "blood_free",
+          "kind": "function"
+        },
+        {
+          "name": "__blood_last_trap_ptr",
+          "kind": "function"
+        },
+        {
+          "name": "escape_thing_action",
+          "kind": "function"
+        },
+        {
+          "name": "escape_thing_dangers",
+          "kind": "function"
+        },
+        {
+          "name": "escape_thing_meta",
+          "kind": "function"
+        },
+        {
+          "name": "escape_thing_pieces",
+          "kind": "function"
+        }
+      ],
+      "imports": []
+    },
+    "ambush": {
+      "sources": {
+        "main.blood": "17d19335f97c4d4a9f0ce2eb5be5f2b5844dd77a9c8d4f10c516fa71d8fb62df",
+        "package.blood": "12c8edc8060ec1662aa984a0254820a06237526d8b444177f7d3716de1283db0"
+      },
+      "sha256": "e425b06b9a61d7cf37b68897f6169ed0b82478ee8e53a815bdfc3b986a84d64b",
+      "bytes": 15967,
+      "repeatedBuildsEqual": true,
+      "checkPassed": true,
+      "lintPassed": true,
+      "shippedSha256": "e425b06b9a61d7cf37b68897f6169ed0b82478ee8e53a815bdfc3b986a84d64b",
+      "ffiSymbols": [
+        "escape_ambush",
+        "escape_ambush_part"
+      ],
+      "exports": [
+        {
+          "name": "memory",
+          "kind": "memory"
+        },
+        {
+          "name": "__wasm_call_ctors",
+          "kind": "function"
+        },
+        {
+          "name": "blood_alloc",
+          "kind": "function"
+        },
+        {
+          "name": "blood_free",
+          "kind": "function"
+        },
+        {
+          "name": "__blood_last_trap_ptr",
+          "kind": "function"
+        },
+        {
+          "name": "escape_ambush",
+          "kind": "function"
+        },
+        {
+          "name": "escape_ambush_part",
+          "kind": "function"
+        }
+      ],
+      "imports": []
+    }
+  }
+}

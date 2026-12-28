@@ -1,0 +1,120 @@
+{
+  "boundary": [
+    {
+      "solids": 8,
+      "unit": "us/tick",
+      "rawWasmPlusFiveInputSlotsMedian": 0.08747549999998228,
+      "fullJsToWasmMedian": 0.21639350000009472,
+      "incrementalBridgeUs": 0.12891800000011244,
+      "rawP95": 0.09658899999999448,
+      "fullP95": 0.22379562499986605
+    },
+    {
+      "solids": 48,
+      "unit": "us/tick",
+      "rawWasmPlusFiveInputSlotsMedian": 0.27366937500005406,
+      "fullJsToWasmMedian": 0.6687669999998889,
+      "incrementalBridgeUs": 0.3950976249998348,
+      "rawP95": 0.388910874999965,
+      "fullP95": 0.8199389999999767
+    },
+    {
+      "solids": 160,
+      "unit": "us/tick",
+      "rawWasmPlusFiveInputSlotsMedian": 0.8489381249999042,
+      "fullJsToWasmMedian": 2.0349048749999383,
+      "incrementalBridgeUs": 1.1859667500000342,
+      "rawP95": 0.9957175000001826,
+      "fullP95": 2.7300988749998396
+    }
+  ],
+  "worldMicro": [
+    {
+      "solids": 8,
+      "unit": "us_per_world_rebuild_plus_step",
+      "jsMedian": 0.8533984999999973,
+      "jsObjectsThenWasmMedian": 0.8740827500000137,
+      "directWasmWorldMedian": 1.1582927500000153,
+      "p95": {
+        "js": 3.0301473750000127,
+        "packedAfter": 2.2057779999999814,
+        "direct": 3.2632631250000084
+      },
+      "jsDivDirect": 0.7367727200226247,
+      "oldBridgeDivNew": 0.7546302521534406
+    },
+    {
+      "solids": 48,
+      "unit": "us_per_world_rebuild_plus_step",
+      "jsMedian": 3.1094907500000204,
+      "jsObjectsThenWasmMedian": 3.2595324999999775,
+      "directWasmWorldMedian": 4.1668807500000185,
+      "p95": {
+        "js": 3.283237500000013,
+        "packedAfter": 3.7372171249999724,
+        "direct": 5.133178500000014
+      },
+      "jsDivDirect": 0.7462394382176659,
+      "oldBridgeDivNew": 0.7822476081178861
+    },
+    {
+      "solids": 160,
+      "unit": "us_per_world_rebuild_plus_step",
+      "jsMedian": 10.984170875000018,
+      "jsObjectsThenWasmMedian": 11.205359375000059,
+      "directWasmWorldMedian": 14.766443249999954,
+      "p95": {
+        "js": 14.189754749999905,
+        "packedAfter": 12.615511749999996,
+        "direct": 16.246024499999976
+      },
+      "jsDivDirect": 0.7438602979089126,
+      "oldBridgeDivNew": 0.7588394297320104
+    }
+  ],
+  "jsSource": "deployed original module",
+  "originalBodyMetroID": 931,
+  "runtime": "v24.24.0",
+  "wasmBytes": 15205,
+  "wasmSha256": "55c5041853065f0c19e2b247f47bac8670684367d442a1f452994a89f1b327c4",
+  "equalSteps": 48000,
+  "touchesChecks": 144000,
+  "jumps": 465,
+  "lands": 466,
+  "maxErr": 0,
+  "micro": [
+    {
+      "solids": 8,
+      "repeats": 13,
+      "stepsPerSample": 8000,
+      "unit": "microseconds_per_step",
+      "jsMedian": 0.0720238749999993,
+      "bloodMedian": 0.11171124999999904,
+      "jsP95": 0.11196675000000056,
+      "bloodP95": 0.1616715000000042,
+      "jsDivBlood": 0.6447325135113958
+    },
+    {
+      "solids": 48,
+      "repeats": 13,
+      "stepsPerSample": 8000,
+      "unit": "microseconds_per_step",
+      "jsMedian": 0.368212750000005,
+      "bloodMedian": 0.5376431250000024,
+      "jsP95": 0.3952990000000014,
+      "bloodP95": 0.5934143750000019,
+      "jsDivBlood": 0.68486461163249
+    },
+    {
+      "solids": 160,
+      "repeats": 13,
+      "stepsPerSample": 8000,
+      "unit": "microseconds_per_step",
+      "jsMedian": 1.0361811249999986,
+      "bloodMedian": 1.7682077500000017,
+      "jsP95": 1.118545249999997,
+      "bloodP95": 1.9161024999999938,
+      "jsDivBlood": 0.5860064378747336
+    }
+  ]
+}

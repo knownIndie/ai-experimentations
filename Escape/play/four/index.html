@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Escape · Blood Lab</title>
+<meta name="description" content="You're a small program, sent in to get rid of a malware. The mouse knows the way, for now. Play it right here, on a phone or a computer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ee">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Escape">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Escape">
+<meta property="og:description" content="You're a small program, sent in to get rid of a malware. The mouse knows the way, for now.">
+<meta property="og:image" content="https://knownindie.github.io/ai-experimentations/Escape/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/ai-experimentations/Escape/manifest.json">
+<link rel="icon" href="/ai-experimentations/Escape/icon-192.png">
+<link rel="apple-touch-icon" href="/ai-experimentations/Escape/icon-192.png">
+<style>
+html, body, #root { height: 100%; }
+body { margin: 0; overflow: hidden; background: #f5f3ee; position: fixed; inset: 0; overscroll-behavior: none; }
+* { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+canvas { touch-action: none; }
+#root { display: flex; }
+#loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 22px; padding: 24px; text-align: center; background: #f5f3ee; color: #55525f; font: 800 14px ui-monospace, Menlo, Consolas, monospace; }
+#loading b { font-size: 26px; padding: 14px 20px; border: 3px solid #5b5767; border-radius: 11px; background: #fff; box-shadow: 0 6px 0 #cbc7bc, 0 6px 0 3px #5b5767; }
+#bar { width: 180px; height: 9px; background: #e3e0d8; }
+#bar i { display: block; height: 100%; width: 4%; background: linear-gradient(90deg, #ff9f3d, #ffd95a 30%, #3fc1a5 60%, #3f8ee8); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="loading"><b>esc</b><div id="bar"><i></i></div><span id="says">one second</span></div>
+<script src="/ai-experimentations/Escape/experiment-hud.js" data-blood-modules="movement,stage,course,story/corruption,things,programs,traps,ambush,legacy"></script>
+<script src="/ai-experimentations/Escape/canvaskit.js"></script>
+<script>
+(async () => {
+  const says = document.getElementById('says');
+  const bar = document.querySelector('#bar i');
+  // Holding a button down is playing, not asking for a menu.
+  document.addEventListener('contextmenu', (event) => event.preventDefault());
+  const fail = (words) => { says.textContent = words; };
+  window.addEventListener('error', (event) => { if (document.getElementById('loading')) fail('Something broke: ' + event.message); });
+  try {
+    if(globalThis.EscapeLab.engine === 'blood'){
+      says.textContent = 'starting Blood movement';
+      const bridge = await import('/ai-experimentations/Escape/blood-kernel.js');
+      const init = bridge.initEscapeBlood || globalThis.initEscapeBlood;
+      if(typeof init !== 'function') throw new Error('Blood bridge not loaded.');
+      await init('/ai-experimentations/Escape/movement.wasm');
+      if(!globalThis.EscapeBlood || typeof globalThis.EscapeBlood.moveBody !== 'function' || typeof globalThis.EscapeBlood.touches !== 'function' || typeof globalThis.EscapeBlood.stageClass !== 'function') throw new Error('Blood movement did not initialize. No JS fallback.');
+      if(typeof globalThis.EscapeBlood?.course?.step!=='function')throw new Error('Missing course adapter.');
+if(typeof globalThis.EscapeBlood?.story?.stepStory!=='function'||typeof globalThis.EscapeBlood?.story?.stepCorruptions!=='function')throw new Error('Missing story/corruption adapter.');
+      {const mod=await import('/ai-experimentations/Escape/things-adapter.js'); const start=mod.initEscapeThings||globalThis.initEscapeThings; if(typeof start!=='function') throw new Error('Missing things initializer'); await start('/ai-experimentations/Escape/things.wasm');}
+      {const mod=await import('/ai-experimentations/Escape/programs-adapter.js'); const start=mod.initEscapePrograms||globalThis.initEscapePrograms; if(typeof start!=='function') throw new Error('Missing programs initializer'); await start('/ai-experimentations/Escape/programs.wasm');}
+      {const mod=await import('/ai-experimentations/Escape/traps-adapter.js'); const start=mod.initTraps||globalThis.initTraps; if(typeof start!=='function') throw new Error('Missing traps initializer'); await start('/ai-experimentations/Escape/traps.wasm');}
+      {const mod=await import('/ai-experimentations/Escape/ambush-adapter.js'); const start=mod.initAmbush||globalThis.initAmbush; if(typeof start!=='function') throw new Error('Missing ambush initializer'); await start('/ai-experimentations/Escape/ambush.wasm');}
+      {const mod=await import('/ai-experimentations/Escape/legacy-adapter.js'); const start=mod.initLegacy||globalThis.initLegacy; if(typeof start!=='function') throw new Error('Missing legacy initializer'); await start('/ai-experimentations/Escape/legacy.wasm');}
+
+    }
+    says.textContent = 'opening Escape';
+    // The part that draws. It's the biggest, so this is what the bar shows.
+    const response = await fetch('/ai-experimentations/Escape/canvaskit.wasm');
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const parts = [];
+    let loaded = 0;
+    const reader = response.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value);
+      loaded += value.length;
+      bar.style.width = Math.min(100, (loaded / 8080104) * 100) + '%';
+    }
+    // From memory, or it would be downloaded a second time.
+    const wasm = URL.createObjectURL(new Blob(parts, { type: 'application/wasm' }));
+    window.CanvasKit = await CanvasKitInit({ locateFile: () => wasm });
+    URL.revokeObjectURL(wasm);
+    for (const source of ["/ai-experimentations/Escape/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js","/ai-experimentations/Escape/_expo/static/js/web/__common-713eea4d25345e6d4ead25f11d5832f2.js","/ai-experimentations/Escape/_expo/static/js/web/entry-146479559c372c09109f445eefebca8e.js"]) {
+      const script = document.createElement('script');
+      // In this order.
+      script.async = false;
+      script.src = source;
+      script.onerror = () => fail('The game did not load. Try again?');
+      document.body.append(script);
+    }
+    // It goes away when there's something behind it.
+    new MutationObserver((_, watching) => {
+      if (!document.querySelector('canvas, #root [role]')) return;
+      watching.disconnect();
+      document.getElementById('loading').remove();
+    }).observe(document.getElementById('root'), { childList: true, subtree: true });
+  } catch (error) {
+    fail('The game did not load. Try again? (' + error.message + ')');
+  }
+})();
+</script>
+</body>
+</html>

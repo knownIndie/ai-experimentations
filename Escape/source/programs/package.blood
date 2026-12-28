@@ -1,0 +1,4 @@
+Package {
+ name: "escape_programs"
+ ffi: Ffi { symbols: ["escape_pieces","escape_dangers","escape_prepare","escape_retry_turn","escape_pack_solids"], common: Link { ld_flags: ["--export-memory"] } }
+}

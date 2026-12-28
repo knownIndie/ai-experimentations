@@ -1,0 +1,4 @@
+Package {
+ name:"escape_ambush"
+ ffi:Ffi { symbols:["escape_ambush","escape_ambush_part"], common:Link { ld_flags:["--export-memory"] } }
+}

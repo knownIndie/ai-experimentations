@@ -1,0 +1,44 @@
+// Per-program stateful start/re-arm decisions. Return bits: run, mouse, ding, typing.
+// The host marshals the Thing-specific metadata from its own Blood module.
+@export("escape_prepare")
+pub fn escape_prepare(kind:i32,index:i32,now:f64,mut q:[f64])->i32 {
+ if q.len()!=12 {return -1}
+ let starts=q[0];let lasts=q[1];let sound:i32=0
+ if lasts>=0.0 {
+   if starts != -1.0 && now-starts>lasts {starts= -1.0}
+   if starts== -1.0 {
+     if q[2]<1000000.0 || std.f64.floor((q[2]-1000000.0)/64.0)!=index.to_f64() {q[0]=starts;return 0}
+     starts=now;sound=2
+   }
+ }
+ if starts== -1.0 {
+   let begins=if q[10]!=0.0 {q[4]} else {q[4]-q[5]}
+   if q[3]<begins {q[0]=starts;return 0}
+   starts=now
+   if kind==3 {sound=4} else if kind!=8 && q[6]==0.0 {sound=2}
+ }
+ q[0]=starts
+ if kind==0 {
+   let elapsed=now-starts
+   let n=chars_at(q[7],q[8],q[9],elapsed)
+   if n<=q[7] && n!=chars_at(q[7],q[8],q[9],elapsed-1.0/120.0) {sound|=8}
+ }
+ sound|1
+}
+priv fn chars_at(length:f64,sec:f64,wait:f64,t:f64)->f64 {
+ if t<0.0{return 0.0}
+ if wait==0.0 {return std.f64.floor(t/sec)+1.0}
+ let span=length*sec;let phase=modulo(t,span+wait+span+0.7)
+ if phase<span+wait{return std.f64.floor(phase/sec)+1.0}
+ hi(0.0,length-std.f64.floor((phase-span-wait)/sec))
+}
+@export("escape_retry_turn")
+pub fn escape_retry_turn(base:f64,breaks:f64,broken:bool)->f64 {base+breaks-(if broken {1.0} else {0.0})}
+@export("escape_pack_solids")
+pub fn escape_pack_solids(index:i32,fixed:bool,bottom:f64,mut o:[f64])->i32 {
+ if o.len()<1 {return -1}
+ let n=o[0].to_u64()
+ if n>(o.len()-1)/5{return -1}
+ for i in 0..n {let k=1+i*5;o[k]=1000000.0+index.to_f64()*64.0+modulo(o[k],64.0);o[k+4]=if fixed {bottom} else {o[k+3]+18.0}}
+ n.to_i32()
+}

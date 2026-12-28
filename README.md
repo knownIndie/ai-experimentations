@@ -1,3 +1,8 @@
 # AI experimentations
 
-Independent experiments. The Escape Blood/WebAssembly development build will be available under `Escape/` after integration and testing. The original Escape repository is not modified.
+Independent development experiments from knownIndie.
+
+- [Escape Blood/WebAssembly development preview](https://knownindie.github.io/ai-experimentations/Escape/)
+- [Source and reproducibility](Escape/README.md)
+
+The original game repositories remain untouched.

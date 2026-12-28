@@ -1,0 +1,209 @@
+// Stable memory ABI: each slot is a JS Number / IEEE-754 double. This is the
+// deterministic movement system, not a fake WASM benchmark; the browser calls
+// it on every body tick (also during the V1 duplicate-body pages).
+const X: u64 = 0
+const Y: u64 = 1
+const VX: u64 = 2
+const VY: u64 = 3
+const GROUNDED: u64 = 4
+const SUPPORT: u64 = 5
+const SX: u64 = 6
+const SY: u64 = 7
+const FACING: u64 = 8
+const BUFFER: u64 = 9
+const COYOTE: u64 = 10
+const LIFTED: u64 = 11
+const CUT: u64 = 12
+const LANDED_AT: u64 = 13
+const IMPACT: u64 = 14
+const WALL: u64 = 15
+const JUMPS: u64 = 16
+const DID_JUMP: u64 = 17
+const DID_LAND: u64 = 18
+const LEFT: u64 = 19
+const RIGHT: u64 = 20
+const HELD: u64 = 21
+const PRESSED: u64 = 22
+const NOW: u64 = 23
+const DT: u64 = 24
+const SPEED: u64 = 25
+const GRAVITY: u64 = 26
+const FALL: u64 = 27
+const JUMP_OK: u64 = 28
+const XMIN: u64 = 29
+const XMAX: u64 = 30
+
+priv fn absn(x: f64) -> f64 { if x < 0.0 { -x } else { x } }
+priv fn low(x: f64, y: f64) -> f64 { if x < y { x } else { y } }
+priv fn high(x: f64, y: f64) -> f64 { if x > y { x } else { y } }
+priv fn bound(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { lo } else if x > hi { hi } else { x }
+}
+
+priv fn set_floor(mut b: [f64], ss: [f64], k: u64) {
+    b[SUPPORT] = ss[k]
+    b[SX] = ss[k + 1]
+    b[SY] = ss[k + 3]
+}
+
+priv fn release_floor(mut b: [f64]) {
+    b[SUPPORT] = 0.0
+    b[GROUNDED] = 0.0
+}
+
+priv fn find_floor(mut b: [f64], ss: [f64], n: u64) {
+    for i in 0..n {
+        let k = i * 6
+        if absn(ss[k+3] - b[Y]) < 4.0 && b[X] > ss[k+1] - 9.0 && b[X] < ss[k+2] + 9.0 {
+            set_floor(mut b, ss, k)
+            return
+        }
+    }
+    release_floor(mut b)
+}
+
+priv fn ride(mut b: [f64], ss: [f64], n: u64) {
+    for i in 0..n {
+        let k = i * 6
+        if ss[k] != b[SUPPORT] { continue }
+        let nx = b[X] + ss[k+1] - b[SX]
+        if nx > ss[k+1] - 8.0 && nx < ss[k+2] + 8.0 {
+            b[X] = nx
+            b[Y] = ss[k+3]
+            set_floor(mut b, ss, k)
+            return
+        }
+        break
+    }
+    release_floor(mut b)
+}
+
+priv fn run_jump(mut b: [f64]) {
+    if b[PRESSED] != 0.0 { b[BUFFER] = 16.0 }
+    if b[GROUNDED] != 0.0 { b[COYOTE] = 14.0 }
+    if b[BUFFER] > 0.0 && b[COYOTE] > 0.0 && b[JUMP_OK] != 0.0 {
+        b[VY] = -752.0
+        release_floor(mut b)
+        b[COYOTE] = 0.0
+        b[BUFFER] = 0.0
+        b[LIFTED] = b[NOW]
+        b[CUT] = 0.0
+        b[JUMPS] += 1.0
+        b[DID_JUMP] = 1.0
+    }
+    b[BUFFER] -= 1.0
+    b[COYOTE] -= 1.0
+    let d = b[RIGHT] - b[LEFT]
+    let accel: f64 = if b[GROUNDED] != 0.0 {
+        if d != 0.0 { 5300.0 } else { 6100.0 }
+    } else {
+        if d != 0.0 { 4920.0 } else { 3180.0 }
+    }
+    let delta = accel * b[DT]
+    let vx = b[VX] + bound(d * b[SPEED] - b[VX], -delta, delta)
+    b[VX] = vx
+    if d != 0.0 { b[FACING] = d }
+}
+
+priv fn walls(mut b: [f64], ss: [f64], n: u64, old_x: f64) {
+    b[WALL] = 0.0
+    for i in 0..n {
+        let k = i * 6
+        let l = ss[k+1]
+        let r = ss[k+2]
+        let t = ss[k+3]
+        if ss[k+5] != 0.0 || b[Y] <= t + 0.5 || b[Y] - 42.0 >= ss[k+4] || b[X] <= l - 12.0 || b[X] >= r + 12.0 { continue }
+        if b[GROUNDED] != 0.0 && b[Y] - t < 9.0 {
+            b[Y] = t
+            set_floor(mut b, ss, k)
+            if absn(b[VX]) < 60.0 { b[X] = bound(b[X], l - 7.0, r + 7.0) }
+            continue
+        }
+        let left_side = old_x <= l - 12.0 + 8.0 || (old_x < r + 12.0 - 8.0 && old_x < (l+r)/2.0)
+        if left_side {
+            b[X] = l - 12.0
+            b[WALL] = 1.0
+            if b[VX] > 0.0 { b[VX] = 0.0 }
+        } else {
+            b[X] = r + 12.0
+            b[WALL] = -1.0
+            if b[VX] < 0.0 { b[VX] = 0.0 }
+        }
+    }
+}
+
+// A solid: id, left, right, top, bottom, oneWay, in that order.
+// Earliest swept top wins; equal tops preserve insertion order.
+priv fn airborne(mut b: [f64], ss: [f64], n: u64) {
+    if b[NOW] - b[LIFTED] >= 0.05 - 0.000001 && b[HELD] == 0.0 && b[CUT] == 0.0 && b[VY] < 0.0 {
+        b[VY] = high(-431.0, b[VY] * 0.52)
+        b[CUT] = 1.0
+    }
+    let hang = b[HELD] != 0.0 && b[CUT] == 0.0 && absn(b[VY]) < 230.0
+    let gravity = b[GRAVITY] * (if hang { 0.45 } else { 1.0 })
+    let from = b[Y]
+    let vy = low(b[FALL], b[VY] + gravity * b[DT])
+    b[VY] = vy
+    let y = from + vy * b[DT]
+    if vy >= 0.0 {
+        let best = n
+        for i in 0..n {
+            let k = i * 6
+            let t = ss[k+3]
+            if from <= t + 2.0 && y >= t && b[X] > ss[k+1] - 8.0 && b[X] < ss[k+2] + 8.0 {
+                if best == n || t < ss[best*6+3] { best = i }
+            }
+        }
+        if best != n {
+            let k = best * 6
+            if b[GROUNDED] == 0.0 {
+                b[LANDED_AT] = b[NOW]
+                b[IMPACT] = b[VY]
+                b[DID_LAND] = 1.0
+            }
+            b[VY] = 0.0
+            b[Y] = ss[k+3]
+            b[GROUNDED] = 1.0
+            set_floor(mut b, ss, k)
+            return
+        }
+    } else {
+        for i in 0..n {
+            let k = i * 6
+            let l = ss[k+1]
+            let r = ss[k+2]
+            let bottom = ss[k+4]
+            if ss[k+5] != 0.0 || from - 42.0 < bottom - 6.0 || y - 42.0 >= bottom || b[X] <= l - 12.0 + 2.0 || b[X] >= r + 12.0 - 2.0 { continue }
+            if b[X] < l + 4.0 { b[X] = l - 12.0; continue }
+            if b[X] > r - 4.0 { b[X] = r + 12.0; continue }
+            y = bottom + 42.0
+            b[VY] = 0.0
+        }
+    }
+    b[Y] = y
+    b[GROUNDED] = 0.0
+}
+
+@export("escape_move")
+pub fn escape_move(mut b: [f64], ss: [f64]) -> i32 {
+    if b.len() != 31 || ss.len() % 6 != 0 { return -1 }
+    let n = ss.len()/6
+    b[DID_LAND] = 0.0
+    b[DID_JUMP] = 0.0
+    if b[SUPPORT] == -1.0 { find_floor(mut b, ss, n) }
+    if b[SUPPORT] != 0.0 { ride(mut b, ss, n) }
+    run_jump(mut b)
+    let old = b[X]
+    b[X] = old + b[VX] * b[DT]
+    walls(mut b, ss, n, old)
+    // Missing bounds are encoded as +/- Infinity, never arbitrary sentinels.
+    b[X] = high(b[XMIN] + 16.0, b[X])
+    b[X] = low(b[XMAX] - 16.0, b[X])
+    if b[SUPPORT] == 0.0 { airborne(mut b, ss, n) }
+    0
+}
+
+@export("escape_touches")
+pub fn escape_touches(x: f64, y: f64, l: f64, t: f64, r: f64, bot: f64, pad: f64) -> bool {
+    x+14.0-pad > l && x-14.0+pad < r && y-pad > t && y-44.0+pad*2.0 < bot
+}

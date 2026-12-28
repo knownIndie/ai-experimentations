@@ -1,0 +1,116 @@
+{
+  "kinds": 19,
+  "pairedTicks": 91200,
+  "comparedSolids": 91200,
+  "geometryCalls": 427200,
+  "firstBreaks": 3600,
+  "effects": 4436,
+  "ghostSamples": 2032,
+  "matchedActions": {
+    "play:creak": 310,
+    "play:slam": 157,
+    "break:guess": 799,
+    "play:glitch": 22,
+    "break:spikes": 1386,
+    "play:pop": 27,
+    "say:softSpikes": 9,
+    "break:red": 1265,
+    "say:ghostGround": 9,
+    "play:click": 72,
+    "play:hop": 48,
+    "play:engine": 8,
+    "play:chug": 79,
+    "say:chaseLie": 8,
+    "break:past": 165,
+    "play:mouse": 24,
+    "play:delete": 24,
+    "play:undo": 8,
+    "camera": 8,
+    "say:onceMore": 8
+  },
+  "kindCoverage": {
+    "land": {
+      "effects": 40,
+      "ticks": 4800
+    },
+    "stand": {
+      "effects": 145,
+      "ticks": 4800
+    },
+    "over": {
+      "effects": 1279,
+      "ticks": 4800
+    },
+    "walk": {
+      "effects": 392,
+      "ticks": 4800
+    },
+    "soft": {
+      "effects": 18,
+      "ticks": 4800
+    },
+    "empty": {
+      "effects": 1107,
+      "ticks": 4800
+    },
+    "mixed": {
+      "effects": 165,
+      "ticks": 4800
+    },
+    "hole": {
+      "effects": 56,
+      "ticks": 4800
+    },
+    "floor": {
+      "effects": 43,
+      "ticks": 4800
+    },
+    "ghost": {
+      "effects": 18,
+      "ticks": 4800
+    },
+    "key": {
+      "effects": 96,
+      "ticks": 4800
+    },
+    "chase": {
+      "effects": 297,
+      "ticks": 4800
+    },
+    "bluff": {
+      "effects": 18,
+      "ticks": 4800
+    },
+    "guide": {
+      "effects": 10,
+      "ticks": 4800
+    },
+    "echo": {
+      "effects": 207,
+      "ticks": 4800
+    },
+    "fork": {
+      "effects": 122,
+      "ticks": 4800
+    },
+    "tiles": {
+      "effects": 72,
+      "ticks": 4800
+    },
+    "area": {
+      "effects": 319,
+      "ticks": 4800
+    },
+    "again": {
+      "effects": 32,
+      "ticks": 4800
+    }
+  },
+  "wasmBytes": 15967,
+  "wasmSha256": "e425b06b9a61d7cf37b68897f6169ed0b82478ee8e53a815bdfc3b986a84d64b",
+  "executed": {
+    "ticks": 91200,
+    "evaluations": 281300,
+    "geometry": 500270
+  }
+}

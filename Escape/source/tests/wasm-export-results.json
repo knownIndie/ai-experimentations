@@ -1,0 +1,235 @@
+{
+  "browser": "158.0.8127.0",
+  "proof": "Actual exported functions invoked including real game movement; supplemental things synthetic browser fixtures clearly separate",
+  "results": [
+    {
+      "engine": "blood",
+      "beforeCalls": {
+        "escape_region": 4,
+        "escape_ambush_part": 44,
+        "escape_course_camera": 26,
+        "escape_camera": 26,
+        "escape_misc": 39,
+        "escape_pretend": 14,
+        "escape_floor": 58,
+        "escape_pieces": 102,
+        "escape_piece": 28,
+        "escape_stage_tick": 22,
+        "escape_pack_solids": 88,
+        "escape_move": 22,
+        "escape_course_resume": 264,
+        "escape_mood": 22,
+        "escape_say": 22,
+        "escape_trap": 88,
+        "escape_prepare": 88,
+        "escape_floor_watch": 22,
+        "escape_ambush": 88,
+        "escape_course_box": 22,
+        "escape_course": 88,
+        "escape_stage_heading": 22
+      },
+      "afterCalls": {
+        "escape_region": 4,
+        "escape_ambush_part": 69,
+        "escape_course_camera": 46,
+        "escape_camera": 46,
+        "escape_misc": 64,
+        "escape_pretend": 19,
+        "escape_floor": 103,
+        "escape_pieces": 187,
+        "escape_piece": 38,
+        "escape_stage_tick": 42,
+        "escape_pack_solids": 168,
+        "escape_move": 42,
+        "escape_course_resume": 504,
+        "escape_mood": 42,
+        "escape_say": 42,
+        "escape_trap": 168,
+        "escape_prepare": 168,
+        "escape_floor_watch": 42,
+        "escape_ambush": 168,
+        "escape_course_box": 42,
+        "escape_course": 168,
+        "escape_stage_heading": 42
+      },
+      "modules": [
+        [
+          "escape_camera",
+          "escape_course_box",
+          "escape_course_camera",
+          "escape_course_resume",
+          "escape_floor_watch",
+          "escape_misc",
+          "escape_mood",
+          "escape_move",
+          "escape_region",
+          "escape_say",
+          "escape_stage_event",
+          "escape_stage_heading",
+          "escape_stage_tick",
+          "escape_touches"
+        ],
+        [
+          "escape_thing_action",
+          "escape_thing_dangers",
+          "escape_thing_meta",
+          "escape_thing_pieces"
+        ],
+        [
+          "escape_dangers",
+          "escape_pack_solids",
+          "escape_pieces",
+          "escape_prepare",
+          "escape_retry_turn"
+        ],
+        [
+          "escape_course",
+          "escape_deal",
+          "escape_floor",
+          "escape_hazard",
+          "escape_piece",
+          "escape_pretend",
+          "escape_trap",
+          "escape_trap_solid"
+        ],
+        [
+          "escape_ambush",
+          "escape_ambush_part"
+        ]
+      ],
+      "playerBefore": {
+        "x": 120,
+        "y": 440,
+        "state": "playing",
+        "time": 0.18333333333333332,
+        "save": 0
+      },
+      "playerAfter": {
+        "x": 160.738888888889,
+        "y": 394.56666666666666,
+        "state": "playing",
+        "time": 0.35000000000000026,
+        "save": 0
+      },
+      "thingsFixture": {
+        "pieces": [
+          [
+            0,
+            0,
+            40,
+            80,
+            false
+          ],
+          [
+            1,
+            40,
+            80,
+            40,
+            false
+          ],
+          [
+            2,
+            80,
+            120,
+            0,
+            false
+          ]
+        ],
+        "dangers": [
+          [
+            5,
+            0,
+            115,
+            24
+          ]
+        ],
+        "body": {
+          "x": 65,
+          "y": 100,
+          "vy": -1062.0734437881404,
+          "onGround": false,
+          "standingOn": 0,
+          "coyote": 0,
+          "jumpCut": true,
+          "liftedAt": 1
+        },
+        "sounds": [
+          "jump"
+        ],
+        "bottom": 50,
+        "before": {
+          "escape_region": 4,
+          "escape_ambush_part": 76,
+          "escape_course_camera": 52,
+          "escape_camera": 52,
+          "escape_misc": 71,
+          "escape_pretend": 20,
+          "escape_floor": 116,
+          "escape_pieces": 212,
+          "escape_piece": 40,
+          "escape_stage_tick": 48,
+          "escape_pack_solids": 192,
+          "escape_move": 48,
+          "escape_course_resume": 576,
+          "escape_mood": 48,
+          "escape_say": 48,
+          "escape_trap": 192,
+          "escape_prepare": 192,
+          "escape_floor_watch": 48,
+          "escape_ambush": 192,
+          "escape_course_box": 48,
+          "escape_course": 192,
+          "escape_stage_heading": 48
+        },
+        "after": {
+          "escape_region": 4,
+          "escape_ambush_part": 76,
+          "escape_course_camera": 52,
+          "escape_camera": 52,
+          "escape_misc": 71,
+          "escape_pretend": 20,
+          "escape_floor": 116,
+          "escape_pieces": 212,
+          "escape_piece": 40,
+          "escape_stage_tick": 48,
+          "escape_pack_solids": 192,
+          "escape_move": 48,
+          "escape_course_resume": 576,
+          "escape_mood": 48,
+          "escape_say": 48,
+          "escape_trap": 192,
+          "escape_prepare": 192,
+          "escape_floor_watch": 48,
+          "escape_ambush": 192,
+          "escape_course_box": 48,
+          "escape_course": 192,
+          "escape_stage_heading": 48,
+          "escape_thing_pieces": 1,
+          "escape_thing_dangers": 1,
+          "escape_thing_action": 1,
+          "escape_thing_meta": 1
+        }
+      }
+    },
+    {
+      "engine": "js",
+      "beforeCalls": {},
+      "afterCalls": {},
+      "modules": [],
+      "playerBefore": {
+        "x": 120,
+        "y": 440,
+        "state": "playing",
+        "time": 0.19999999999999998,
+        "save": 0
+      },
+      "playerAfter": {
+        "x": 132.29999999999998,
+        "y": 394.56666666666666,
+        "state": "playing",
+        "time": 0.26666666666666666,
+        "save": 0
+      }
+    }
+  ]
+}

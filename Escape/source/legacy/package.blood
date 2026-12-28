@@ -1,0 +1,4 @@
+Package {
+ name:"escape_legacy"
+ ffi:Ffi { symbols:["escape_legacy","escape_legacy_order"], common:Link { ld_flags:["--export-memory"] } }
+}

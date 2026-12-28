@@ -1,0 +1,40 @@
+{
+  "originalRelease": "7b22e45f9759cf92964440bc78b1307ebd280ac7",
+  "base": "/ai-experimentations/Escape",
+  "scope": "Blood: movement, stage, course, story/corruption, things, programs, traps, ambush, legacy; other page logic in JS, original Skia render",
+  "modules": [
+    "movement",
+    "stage",
+    "course",
+    "story/corruption",
+    "things",
+    "programs",
+    "traps",
+    "ambush",
+    "legacy"
+  ],
+  "gameTickHz": 120,
+  "routes": [
+    "play/ago",
+    "play/both",
+    "play/copies",
+    "play/down",
+    "play/eight",
+    "play/eleven",
+    "play/five",
+    "play/four",
+    "play/his",
+    "play/hop",
+    "play/nine",
+    "play/one",
+    "play/run",
+    "play/seven",
+    "play/six",
+    "play/stuck",
+    "play/ten",
+    "play/three",
+    "play/twenty",
+    "play/two",
+    "play/up"
+  ]
+}

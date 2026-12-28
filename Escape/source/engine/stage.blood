@@ -1,0 +1,66 @@
+// Stage time, input edges, restart, progress, and camera easing.
+// stage [now, stateTime, shake, moving, clock, attemptTime, prevJump, state,
+//        heading, camX, camY, tx, ty, breaks, save, permitsSave, jumpedEdge]
+// state: 0=playing 1=broken 2=won. Return flags drive only host callbacks.
+@export("escape_stage_tick")
+pub fn escape_stage_tick(mut s: [f64], keys: u32, explicit: i32) -> i32 {
+    if s.len() != 17 { return -1 }
+    let dt = 1.0/120.0
+    let j = (keys & 4) != 0
+    let edge = if explicit >= 0 { explicit != 0 } else { j && s[6] == 0.0 }
+    s[16] = if edge { 1.0 } else { 0.0 }
+    s[6] = if j { 1.0 } else { 0.0 }
+    s[0] += dt
+    s[1] += dt
+    s[2] = high(0.0, s[2]-22.0*dt)
+    if keys != 0 { s[3] = 1.0 }
+    if s[3] != 0.0 && s[7] != 2.0 { s[4] += dt }
+    if s[7] == 1.0 {
+        if s[1] > 0.4 {
+            s[5] = 0.0
+            s[1] = 0.0
+            s[7] = 0.0
+            return 2
+        }
+        return 0
+    }
+    if s[7] == 0.0 { s[5] += dt; return 1 }
+    3
+}
+
+@export("escape_stage_heading")
+pub fn escape_stage_heading(last: f64, velocity: f64) -> f64 {
+    last + (velocity-last)*0.02
+}
+
+@export("escape_camera")
+pub fn escape_camera(mut s: [f64], pull: f64) {
+    if s.len() != 17 { return }
+    s[9] += (s[11]-s[9])*pull
+    s[10] += (s[12]-s[10])*pull
+}
+
+@export("escape_stage_event")
+pub fn escape_stage_event(mut s: [f64], event: i32, mark: i32) -> i32 {
+    if s.len() != 17 { return -1 }
+    if event == 0 {
+        if s[7] != 0.0 { return 0 }
+        s[7] = 1.0
+        s[1] = 0.0
+        s[13] += 1.0
+        s[2] = 6.0
+        return 1
+    }
+    if event == 1 {
+        if s[15] == 0.0 || mark.to_f64() <= s[14] { return 0 }
+        s[14] = mark.to_f64()
+        return 1
+    }
+    if event == 2 {
+        if s[7] != 0.0 { return 0 }
+        s[7] = 2.0
+        s[1] = 0.0
+        return 1
+    }
+    -1
+}

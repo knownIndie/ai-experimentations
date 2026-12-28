@@ -1,0 +1,119 @@
+{
+  "oracleId": 1855,
+  "kinds": 34,
+  "checks": 50400,
+  "fields": 393618,
+  "maxErr": 1.1368683772161603e-13,
+  "counters": {
+    "pieces": 21600,
+    "dangers": 16800,
+    "meta": 7200,
+    "actions": 4800
+  },
+  "wasmBytes": 24697,
+  "wasmSha256": "b7477bcaa6a34773e0366b7499ea1954a1f766e35961acf37de9915e7edd591e",
+  "report": {
+    "stairs": {
+      "checks": 2400
+    },
+    "pillars": {
+      "checks": 2400
+    },
+    "block": {
+      "checks": 2400
+    },
+    "tower": {
+      "checks": 1200
+    },
+    "switch": {
+      "checks": 1200
+    },
+    "dots": {
+      "checks": 1200
+    },
+    "swing": {
+      "checks": 1200
+    },
+    "feed": {
+      "checks": 1200
+    },
+    "ticker": {
+      "checks": 1200
+    },
+    "resize": {
+      "checks": 1200
+    },
+    "stack": {
+      "checks": 1200
+    },
+    "menu": {
+      "checks": 1200
+    },
+    "banner": {
+      "checks": 1200
+    },
+    "leak": {
+      "checks": 1200
+    },
+    "falls": {
+      "checks": 2400
+    },
+    "lift": {
+      "checks": 2400
+    },
+    "spring": {
+      "checks": 2400
+    },
+    "belt": {
+      "checks": 2400
+    },
+    "fan": {
+      "checks": 1200
+    },
+    "portal": {
+      "checks": 1200
+    },
+    "spikes": {
+      "checks": 1200
+    },
+    "surprise": {
+      "checks": 2400
+    },
+    "saws": {
+      "checks": 1200
+    },
+    "press": {
+      "checks": 1200
+    },
+    "bars": {
+      "checks": 1200
+    },
+    "beam": {
+      "checks": 1200
+    },
+    "mines": {
+      "checks": 1200
+    },
+    "rain": {
+      "checks": 1200
+    },
+    "shock": {
+      "checks": 1200
+    },
+    "axe": {
+      "checks": 1200
+    },
+    "clock": {
+      "checks": 1200
+    },
+    "bug": {
+      "checks": 1200
+    },
+    "flyer": {
+      "checks": 1200
+    },
+    "zip": {
+      "checks": 1200
+    }
+  }
+}

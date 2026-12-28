@@ -1,0 +1,260 @@
+// Adaptive ambush evaluator. NaN denotes unobserved data; never conflate a
+// recorded false, zero, or low route with "has not learned this yet".
+const DT:f64=1.0/120.0
+priv fn maxn(a:f64,b:f64)->f64 { if a>b {a} else {b} }
+priv fn minn(a:f64,b:f64)->f64 { if a<b {a} else {b} }
+priv fn clampn(a:f64,l:f64,h:f64)->f64 { if a<l {l} else if a>h {h} else {a} }
+priv fn ab(a:f64)->f64 { if a<0.0 {-a} else {a} }
+priv fn since(now:f64,t:f64)->f64 {if t == -1.0 {-1.0} else {now-t}}
+priv fn fall(y:f64,vy:f64)->f64 { (std.f64.sqrt(vy*vy+3760.0*maxn(0.0,440.0-y))-vy)/1880.0 }
+priv fn known(a:f64,b:f64)->f64 {if a==a {a} else {b}}
+priv fn hit(b:[f64],l:f64,t:f64,r:f64,z:f64,p:f64)->bool {b[4]+14.0-p>l && b[4]-14.0+p<r && b[5]-p>t && b[5]-44.0+p*2.0<z}
+priv fn evt(mut b:[f64],v:f64) {for i in 18..25 {if b[i]==0.0 {b[i]=v;return}}}
+priv fn show(mut b:[f64],n:f64,s0:f64,s1:f64,s2:f64) {b[25]=b[2];b[32]=n;b[33]=s0;b[34]=s1;b[35]=s2;evt(mut b,1.0)}
+priv fn near(mut b:[f64],v:f64) {b[36]=maxn(b[36],clampn(v,0.0,1.0))}
+priv fn bite(mut b:[f64],delay:f64)->bool {
+    if b[25]==-1.0 || since(b[2],b[25])<delay || (b[26]!=-1.0 && b[2]>=b[26]) {return false}
+    for i in 0..3 { if i==0 && b[32]<1.0 {break};if i==1 && b[32]<2.0 {break};if i==2 && b[32]<3.0 {break}
+        let x=b[33+i]
+        if hit(b,x-28.0,428.0,x+28.0,441.0,3.0) {evt(mut b,20.0); return true}
+    };false
+}
+priv fn tile_beat(now:f64,groups:f64,beats:f64)->f64 {
+    let x=now/(60.0/144.0)
+    let len=groups*beats
+    let a=x-std.f64.trunc(x/len)*len
+    a-std.f64.trunc(a/beats)*beats
+}
+@export("escape_ambush")
+pub fn escape_ambush(mut b:[f64])->i32 {
+    if b.len()<80 {return -1}
+    for i in 18..25 {b[i]=0.0}
+    b[55]=0.0;b[56]=0.0;b[57]=0.0
+    let op=b[0]
+    let k=b[1]
+    let x=b[4]
+    let y=b[5]
+    let vx=b[6]
+    let vy=b[7]
+    let g=b[8]!=0.0
+    let l=b[10]
+    let r=b[11]
+    let t=b[2]
+    let age=since(t,b[25])
+    let stand=since(t,b[37])
+    if op==0.0 {
+        if !(g && ab(vx)<40.0 && ab(x-b[38])<34.0) {b[37]=-1.0;b[38]=x}
+        else if b[37]==-1.0 {b[37]=t}
+        return 0
+    }
+    if op==1.0 {
+        if k==10.0 && g && ab(y-440.0)<=2.0 && x>=l+4.0 && x<=r-4.0 && (b[25]==-1.0 || age>=0.2) {b[25]=t;b[7]=-std.f64.sqrt(3760.0*b[12]);evt(mut b,2.0);evt(mut b,3.0);return 1}
+        return 0
+    }
+    if op==2.0 {
+        if b[25]!=-1.0 {return 0}
+        if k==13.0 && x>=l && x<=l+200.0 {b[25]=t;evt(mut b,4.0)}
+        if k==18.0 && g && x>=l && x<=l+900.0 {
+            if b[59]!=0.0 && b[60]==0.0 && ab(b[59]-l)<900.0 {return 0}
+            if b[61]!=-1.0 && since(t,b[61])<1.1 {return 0}
+            b[25]=t;b[4]=r;b[5]=440.0;evt(mut b,11.0);evt(mut b,4.0);evt(mut b,12.0);evt(mut b,13.0);return 2
+        }
+        return 0
+    }
+    if op==3.0 {if k==2.0 && hit(b,l+6.0,420.0,r-6.0,440.0,3.0){evt(mut b,21.0)};return 0}
+    if op==4.0 {if b[39]<0.05 && b[36]>=0.05 {evt(mut b,5.0)};let alpha:f64=if b[36]>b[39]{0.12}else{0.05};b[39]+=(b[36]-b[39])*alpha;return 0}
+    if op==5.0 {
+        // Echo arrival checks are separate to preserve the observable ordering of
+        // sounds and multiple break calls when several old landings overlap.
+        let passed=age-b[63]
+        if passed>=0.0 && passed<DT {evt(mut b,1.0)}
+        if passed>0.07 && hit(b,b[62]-28.0,428.0,b[62]+28.0,441.0,3.0) {evt(mut b,22.0)}
+        return 0
+    }
+    if op==6.0 {
+        // Area strike: apply the remembered target and actual floor candidate.
+        if b[67]==0.0 {return 0}
+        let s=clampn(b[64],maxn(l,b[65]+26.0),minn(r,b[66])-40.0)
+        if !(s>=l && s<=r) {return 0}
+        show(mut b,1.0,s,0.0,0.0); b[26]=t+0.55;b[27]=x;b[64]=s;return 1
+    }
+    if k==12.0 {
+        if x>l && x<r { near(mut b,(x-l)/(r-l)+0.25) }
+    } else if k==4.0 {
+        if g && x>l && x<r && b[25]==-1.0 {b[25]=t;evt(mut b,6.0);evt(mut b,14.0)}
+    } else if k==6.0 {
+        let patch=std.f64.floor((x-l)/b[12])
+        if patch>=0.0 && patch<b[13] {
+            let left=l+b[43]*b[12]
+            if hit(b,left+8.0,422.0,left+b[12]-8.0,440.0,3.0){evt(mut b,21.0)}
+            else if g && patch!=b[43] && b[44]!=b[44]{b[44]=patch;evt(mut b,6.0)}
+        }
+    } else if k==17.0 {
+        if bite(mut b,0.07) || x<l-200.0 || x>r {return 0}
+        if b[25]==-1.0 && b[27]==0.0 {b[27]=maxn(l,x)-250.0+130.0}
+        if b[26]!=-1.0 && t<=b[26]+0.75 {return 0}
+        near(mut b,(x-l+200.0)/260.0)
+        if !g {
+            let dt=fall(y,vy)
+            let aim=x+vx*dt
+            if vy>0.0 && dt<=0.34 && aim>=l && aim<=r {b[64]=aim;b[57]=2.0}
+        } else if stand>0.5 {b[64]=x;b[57]=1.0}
+        else if ab(vx)>200.0 && ab(x-b[27])>250.0 {b[64]=if vx>0.0 {x+128.0}else{x-128.0};b[57]=1.0}
+    } else if k==14.0 {
+        if x>=l-300.0 && x<=r {
+            if g && b[9]!=b[27] {
+                if b[27]!=0.0 && x>l && ab(y-440.0)<2.0 {b[56]=1.0}
+                b[27]=b[9]
+            }
+            let tick=std.f64.floor(t/DT+0.5)
+            if tick-std.f64.trunc(tick/4.0)*4.0==0.0 {b[55]=1.0}
+        }
+        if b[25]==-1.0 && x>l-300.0 && x<r {b[25]=t}
+    } else if k==16.0 {
+        if x<l-420.0 || x>l+b[12]*b[13]+60.0 {return 0}
+        if x>l-60.0 {b[47]=1.0}
+        let beat=tile_beat(b[3],b[14],b[15])
+        let old=tile_beat(b[3]-DT,b[14],b[15])
+        if beat>=b[15]-1.0 && old<b[15]-1.0 {evt(mut b,7.0)}
+        else if std.f64.floor(beat)!=std.f64.floor(old){if beat<1.0{evt(mut b,8.0)}else{evt(mut b,2.0)}}
+    } else if k==15.0 {
+        let mid=(l+r)/2.0
+        let left=mid-95.0
+        let right=mid+95.0
+        if x<left-300.0 || x>right {if b[28]==1.0 {let _=bite(mut b,0.0)};return 0}
+        if b[25]==-1.0 {near(mut b,(x-left+300.0)/300.0)}
+        if b[30]==0.0 && x>left-122.0 {
+            b[30]=1.0
+            let way:f64=if y<440.0-b[12]+6.0 || (!g && vy<0.0 && y<410.0) {1.0}else{0.0}
+            let prev=if b[50]==b[50] && b[14]!=0.0 {1.0-b[50]}else{b[50]}
+            let expected=known(b[45],known(prev,b[15]))
+            b[45]=way
+            if way==expected {
+                b[28]=way
+                if way==1.0 {show(mut b,3.0,left+40.0,(left+right)/2.0,right-40.0)}else{show(mut b,0.0,0.0,0.0,0.0)}
+            } else if expected==expected {evt(mut b,4.0)}
+        }
+        if b[28]==1.0 {let _=bite(mut b,0.0)}
+    } else if k==7.0 || k==8.0 {
+        let end=if k==7.0 {r}else{l+130.0}
+        if x>l-300.0 && x<end {near(mut b,(x-l+300.0)/300.0)}
+        if b[28]==-1.0 && b[25]==-1.0 && x>l-122.0 && x<end {
+            let jumped=k==8.0 && known(b[42],known(b[49],b[14]))==1.0
+            b[28]=if jumped {1.0}else{0.0}
+            if !jumped {show(mut b,0.0,0.0,0.0,0.0)}
+        }
+        let dt=fall(y,vy)
+        let landing=x+vx*dt
+        if k==8.0 && b[28]==1.0 && b[25]==-1.0 && !g && vy>0.0 && dt<0.34 && landing>(l+215.0)-16.0 && landing<(l+385.0)+16.0 {show(mut b,0.0,0.0,0.0,0.0)}
+        if b[30]==0.0 && x>l+30.0 {b[30]=1.0;b[42]=if !g && y<436.0 {1.0}else{0.0}}
+    } else if k==9.0 {
+        if b[25]==-1.0 && g && x>l+10.0 && x<r {b[25]=t;evt(mut b,6.0);evt(mut b,15.0)}
+    } else if k==11.0 {
+        if b[29]!=0.0 {return 0}
+        if b[25]==-1.0 {if x<l {return 0};b[25]=t;b[27]=x;evt(mut b,9.0)}
+        let edge=b[27]-620.0+560.0*since(t,b[25])
+        if edge>b[27]+1500.0 || edge>x+260.0 {evt(mut b,16.0);b[29]=1.0;return 0}
+        near(mut b,1.0)
+        if std.f64.floor(edge/150.0)!=std.f64.floor((edge-560.0*DT)/150.0){evt(mut b,10.0)}
+        if vx>200.0 && x>b[27]+190.0 && (b[26]==-1.0 || since(t,b[26])>0.55) {
+            b[26]=t;b[32]=1.0;b[33]=if g{x+104.0}else{maxn(x+60.0,x+vx*fall(y,vy))};evt(mut b,1.0)
+        }
+        if b[26]!=-1.0 && since(t,b[26])>0.07 && b[32]>0.0 && hit(b,b[33]-28.0,428.0,b[33]+28.0,441.0,3.0){evt(mut b,23.0)}
+    } else if k==5.0 {
+        let dt=fall(y,vy)
+        let landing=if g{x}else{x+vx*dt}
+        let coming=if g{x>l && x<r}else{vy>0.0 && dt<0.17 && landing>l && landing<r}
+        if b[25]==-1.0 && coming {show(mut b,1.0,clampn(landing,l+40.0,r-40.0),0.0,0.0)}
+        if b[25]!=-1.0 && since(t,b[25])>0.07 && hit(b,l+14.0,428.0,r-14.0,441.0,3.0){evt(mut b,23.0)}
+    } else if k==0.0 {
+        if b[29]!=0.0 {let _=bite(mut b,0.0);return 0}
+        if x>l-330.0 && b[14]==0.0 {near(mut b,(x-l+330.0)/330.0)}
+        let dt=fall(y,vy)
+        let landing=x+vx*dt
+        if b[25]==-1.0 && b[14]==0.0 && !g && x>l-10.0 && y<441.0 && vy>0.0 && dt<0.34 && landing>r-20.0 {
+            let reach=known(b[40],b[48])
+            let low=r+26.0
+            let aim=maxn(low,known(l+reach,landing))
+            let alt=l+b[52]
+            if alt==alt && ab(alt-aim)>60.0 {show(mut b,2.0,aim,maxn(low,alt),0.0)}else{show(mut b,1.0,aim,0.0,0.0)}
+        }
+        if g && x>r-10.0 {
+            let dead=bite(mut b,0.0)
+            b[40]=x-l;b[29]=1.0;b[26]=t
+            if !dead && b[25]!=-1.0 {evt(mut b,4.0)}
+        }
+    } else if k==1.0 {
+        if x<l || x>r {
+            if b[25]!=-1.0 && b[26]==-1.0 {b[26]=t}
+            let _=bite(mut b,0.13)
+        } else {
+            if stand>0.1 {near(mut b,0.35+stand/0.5)}
+            let busy=b[25]!=-1.0 && (b[26]==-1.0 || t<b[26]+0.18)
+            if !busy && stand>0.5 {show(mut b,1.0,x,0.0,0.0);b[26]=t+0.6}
+            let _=bite(mut b,0.13)
+        }
+    } else if k==2.0 {
+        if x>l-340.0 && x<r {near(mut b,(x-l+340.0)/250.0)}
+        if x<l-240.0 || x>r+260.0 {if b[25]!=-1.0 && g {b[29]=1.0};return 0}
+        if !g {
+            b[27]=maxn(b[27],440.0-y)
+            if b[25]==-1.0 && vy<0.0 {
+                let high=known(b[41],known(b[51],b[53]))
+                b[31]=if high==1.0 {1.0}else{0.0}
+                show(mut b,0.0,0.0,0.0,0.0)
+            }
+            if b[25]!=-1.0 {b[41]=if b[27]>118.0{1.0}else{0.0}}
+        } else if b[25]!=-1.0 && x<l {b[25]=-1.0;b[31]=-1.0;b[27]=0.0}
+        let edge=if b[31]==0.0 && b[25]!=-1.0 {r+112.0}else{r}
+        if hit(b,l+6.0,420.0,edge-6.0,440.0,3.0){evt(mut b,21.0)}
+        else if b[31]==1.0 && b[25]!=-1.0 && since(t,b[25])>=0.1 && hit(b,(l-170.0)+8.0,-900.0,(r+190.0)-8.0,280.0,0.0){evt(mut b,21.0)}
+    } else if k==3.0 {
+        if x>l-420.0 && x<l {near(mut b,(x-l+420.0)/300.0)}
+        if b[25]==-1.0 && g && x>l-128.0 && x<l {show(mut b,1.0,l,0.0,0.0)}
+        if b[25]!=-1.0 && b[26]==-1.0 && x>l+90.0 {b[26]=t}
+        let _=bite(mut b,0.0)
+    }
+    0
+}
+// Geometry / state lifecycle operations. Use one checked reusable frame for
+// tuple results (slot 70+) so zeroes are never mistaken for missing values.
+@export("escape_ambush_part")
+pub fn escape_ambush_part(mut b:[f64])->i32 {
+    if b.len()<80{return -1}
+    let op=b[0]
+    let a=b[1]
+    let q=b[2]
+    let c=b[3]
+    let d=b[4]
+    if op==0.0 {
+        if d==0.0 {b[70]=0.0;return 0}
+        if a!=q {b[71]=q;b[72]=maxn(0.0,c-1.0)}
+        b[70]=c-b[72]
+    }else if op==1.0 {b[70]=if a>=6.0{1.0}else{0.0}}
+    else if op==2.0 {b[70]=if a== -1.0{0.0}else if q!= -1.0 && c>q {1.0-clampn((c-q)/0.18,0.0,1.0)}else{clampn(since(c,a)/0.07,0.0,1.0)}}
+    else if op==3.0 {b[70]=if a== -1.0{0.0}else{clampn(since(q,a)/0.1,0.0,1.0)}}
+    else if op==4.0 {b[70]=if a== -1.0 || q!=c{-1.0}else{maxn(0.0,since(d,a)-0.05)}}
+    else if op==5.0 || op==6.0 {
+        let full=a*q
+        let n=c/(60.0/144.0)
+        let phase=n-std.f64.trunc(n/full)*full
+        let beat=tile_beat(c,a,q)
+        let group=std.f64.floor(phase/q)
+        let gone=beat>=q-1.0
+        b[70]=group;b[71]=beat;b[72]=if gone {1.0}else{0.0}
+        if op==6.0 {
+            let lie=b[6]!=0.0
+            let falls=if lie {a-1.0-group}else{group}
+            let tile=d-std.f64.trunc(d/a)*a
+            b[70]=if !gone || b[5]!=0.0 || (a==1.0 && lie) || (a!=1.0 && tile!=falls) {1.0}else{0.0}
+        }
+    }else if op==7.0 {let edge=q-620.0+560.0*since(c,a);if a== -1.0 || edge>q+1500.0{return 1};b[70]=edge}
+    else if op==8.0 {if a== -1.0{return 1};b[70]=std.f64.floor((since(q,a)+0.5)/DT/4.0)}
+    else if op==9.0 {
+        if a== -1.0 || since(d,a)>(c-q-170.0)/385.0+2.4 {return 1}
+        b[70]=minn(c,q+170.0+385.0*since(d,a))
+    }else if op==10.0 {let way=(a-q)/c;b[70]=440.0-4.0*way*(1.0-way)*(if c>230.0 {150.0}else{72.0})}
+    else if op==11.0 {b[70]=if a==a {a}else{let v=known(q,c)+1.0;v-std.f64.trunc(v/d)*d}}
+    else if op==12.0 {b[70]=if a!=a {q}else if q!=0.0 && c==0.0 && d!=0.0{1.0-a}else{a}}
+    0
+}

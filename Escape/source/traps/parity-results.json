@@ -1,0 +1,31 @@
+{
+  "originalModules": {
+    "traps": 947,
+    "room": 938,
+    "course": 949,
+    "deck": 1865
+  },
+  "kinds": 19,
+  "trapSteps": 26600,
+  "appearance": 53200,
+  "trapGeometry": 26600,
+  "trapEffects": 4983,
+  "trapBreaks": 1028,
+  "deckDraws": 6000,
+  "courseTicks": 20160,
+  "courseSolidQueries": 20160,
+  "roomHazardScans": 20160,
+  "roomBreaks": 5955,
+  "courseTriggerComparisons": 256000,
+  "courseGeometryComparisons": 256000,
+  "exitWins": 1725,
+  "wasmBytes": 23960,
+  "wasmSha256": "0766986f0a9814a2544b68704f934a66d88f7c50871c932986534170dc7d3473",
+  "liveCalls": {
+    "courseCalls": 350400,
+    "trapCalls": 26600,
+    "hazardCalls": 204835,
+    "solids": 2800,
+    "cases": 26600
+  }
+}

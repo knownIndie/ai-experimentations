@@ -1,0 +1,108 @@
+// Shell callbacks provide the original stage objects and effect sinks. Blood
+// chooses the next phase and whether any later callback is allowed to run.
+// Groups: begin, programs, corruption, story, hazard, ambush, tricks, carry,
+// shots, box, fall, saves+exit. In particular, carry stops the rest of the tick.
+@export("escape_course_resume")
+pub fn escape_course_resume(done:i32,alive:i32,carried:i32,body_y:f64)->i32 {
+    if done == 0 {return 1}
+    if done == 12 || done == 11 || alive == 0 || (done == 8 && carried != 0) {return 0}
+    if done == 10 {return if body_y > 590.0 {11} else {12}}
+    done+1
+}
+// Fixed layout arrays are packaged once. All comparisons are deliberately
+// strict; a tell on a boundary must never fire a simulation tick early.
+@export("escape_region")
+pub fn escape_region(rows:[f64],x:f64)->i32 {
+    let i:u64=0
+    while i+1<rows.len() {
+        if x>rows[i] && x<rows[i+1] {return 1}
+        i+=2
+    }
+    0
+}
+@export("escape_mood")
+pub fn escape_mood(mut q:[f64],rows:[f64])->i32 {
+    if q.len()<14 {return -1}
+    let events:i32=0
+    if q[1]>q[3] {
+        q[6]+=1.0
+        q[7]=q[0]+q[4]
+        events+=1
+    }
+    if q[10]==0.0 && q[1]>=q[5] {
+        q[10]=1.0
+        q[11]=q[0]
+        events+=2
+    }
+    let r=if q[0]<q[7] || escape_region(rows,q[1])!=0 {1.0} else {0.0}
+    if r!=q[8] {q[8]=r;q[9]=q[0]}
+    events
+}
+@export("escape_floor_watch")
+pub fn escape_floor_watch(mut q:[f64],rows:[f64])->i32 {
+    if q.len()<14 || q[2]==0.0 {return 0}
+    let idx:i32 = -1
+    let i:u64=0
+    while i+2<rows.len() {
+        if rows[i+2]==q[1] && q[0]>rows[i]-9.0 && q[0]<rows[i+1]+9.0 {
+            idx=(i/3).to_i32()
+            break
+        }
+        i+=3
+    }
+    let before=q[3].to_i32()
+    q[3]=idx.to_f64()
+    if before<0 || idx!=before+1 || q[1]!=440.0 {return 0}
+    let old=before.to_u64()*3
+    if rows[old+2]!=q[1] || rows[i]-rows[old+1]<=20.0 {return 0}
+    q[4]=q[0]-rows[old+1]
+    1
+}
+@export("escape_course_box")
+pub fn escape_course_box(mut q:[f64])->i32 {
+    if q.len()<14 || q[1]<=q[2] {return 0}
+    let events:i32=0
+    if q[3]==0.0 {
+        q[4]=q[1]-400.0
+        q[5]=q[0]
+        events+=1
+    }
+    let behind=q[1]-q[4]
+    let speed = if q[6]>=0.0 && q[6]<1.25 {0.0} else if behind>430.0 {440.0} else if q[0]-q[5]<0.35 {0.0} else {314.0}
+    q[4]+=speed*(1.0/120.0)
+    if (q[0]*5.0).floor() != ((q[0]-1.0/120.0)*5.0).floor() {
+        events+=2
+        if behind<230.0 {q[7]=high(q[7],1.2)}
+    }
+    if q[1]<q[4]+128.0 {events+=4}
+    events
+}
+@export("escape_course_camera")
+pub fn escape_course_camera(mut q:[f64],edges:[f64])->i32 {
+    if q.len()<14 {return -1}
+    let dist:f64=if q[6]!=0.0 {500.0} else {330.0}
+    let i:u64=0
+    while i+1<edges.len() {
+        if edges[i]<edges[i+1] && q[0]<edges[i+1]+200.0 {dist=440.0;break}
+        i+=2
+    }
+    if q[5]!=0.0 {dist=545.0}
+    q[3]=high(-60.0,low(q[4]-960.0,q[0]-dist+q[2]*0.25))
+    q[7]= -high(0.0,440.0-70.0-q[1])*0.2
+    0
+}
+@export("escape_say")
+pub fn escape_say(time:f64,x:f64,threshold:f64,kind:i32)->i32 {
+    let take=if kind==1 {time>0.25} else if kind==2 {time>2.0} else {x>threshold}
+    if take {1} else {0}
+}
+@export("escape_misc")
+pub fn escape_misc(a:f64,b:f64,op:i32)->f64 {
+    if op==0 {return bound(a/b,0.0,1.0)}
+    if op==1 {return if b>432.0 {1.0} else {0.0}}
+    if op==2 {return (a+0.5).floor()}
+    if op==3 {return a+(b-a)*0.45}
+    if op==4 {return if a>=b+20.0 {1.0} else {0.0}}
+    if op==5 {return if a!=b {1.0} else {0.0}}
+    a
+}

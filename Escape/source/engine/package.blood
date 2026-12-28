@@ -1,0 +1,4 @@
+Package {
+    name: "escape_core"
+    ffi: Ffi { symbols: ["escape_move", "escape_touches", "escape_stage_tick", "escape_stage_heading", "escape_camera", "escape_stage_event", "escape_course_resume", "escape_region", "escape_mood", "escape_floor_watch", "escape_course_box", "escape_course_camera", "escape_say", "escape_misc", "escape_story_rule"], common: Link { ld_flags: ["--export-memory"] } }
+}

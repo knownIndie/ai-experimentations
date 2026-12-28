@@ -1,0 +1,4 @@
+Package {
+ name: "escape_traps"
+ ffi: Ffi { symbols: ["escape_trap", "escape_floor", "escape_pretend", "escape_trap_solid","escape_deal","escape_hazard","escape_course","escape_piece"], common: Link { ld_flags: ["--export-memory"] } }
+}

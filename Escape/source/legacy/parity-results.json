@@ -1,0 +1,406 @@
+{
+  "roomCount": 6,
+  "comparisons": 48,
+  "matchingTicks": 142788,
+  "wins": [
+    "stuck",
+    "down",
+    "copies",
+    "ago",
+    "both",
+    "his"
+  ],
+  "cases": [
+    {
+      "page": "stuck",
+      "start": 0,
+      "kind": "page 4, won",
+      "ticks": 1905,
+      "outcome": "won",
+      "breaks": 0
+    },
+    {
+      "page": "stuck",
+      "start": 0,
+      "kind": "page 4, wandering 1",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 21
+    },
+    {
+      "page": "stuck",
+      "start": 1,
+      "kind": "page 4, wandering 2",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 3
+    },
+    {
+      "page": "stuck",
+      "start": 3,
+      "kind": "page 4, wandering 3",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 35
+    },
+    {
+      "page": "down",
+      "start": 0,
+      "kind": "page 5, won",
+      "ticks": 2784,
+      "outcome": "won",
+      "breaks": 0
+    },
+    {
+      "page": "down",
+      "start": 0,
+      "kind": "page 5, wandering 1",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 5
+    },
+    {
+      "page": "down",
+      "start": 1,
+      "kind": "page 5, wandering 2",
+      "ticks": 4800,
+      "outcome": "broken",
+      "breaks": 9
+    },
+    {
+      "page": "down",
+      "start": 2,
+      "kind": "page 5, wandering 3",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 10
+    },
+    {
+      "page": "copies",
+      "start": 0,
+      "kind": "page 6, won",
+      "ticks": 3669,
+      "outcome": "won",
+      "breaks": 8
+    },
+    {
+      "page": "copies",
+      "start": 0,
+      "kind": "page 6, wandering 1",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 6
+    },
+    {
+      "page": "copies",
+      "start": 1,
+      "kind": "page 6, wandering 2",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 5
+    },
+    {
+      "page": "copies",
+      "start": 3,
+      "kind": "page 6, wandering 3",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 20
+    },
+    {
+      "page": "ago",
+      "start": 0,
+      "kind": "page 7, won",
+      "ticks": 3080,
+      "outcome": "won",
+      "breaks": 0
+    },
+    {
+      "page": "ago",
+      "start": 0,
+      "kind": "page 7, wandering 1",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 26
+    },
+    {
+      "page": "ago",
+      "start": 1,
+      "kind": "page 7, wandering 2",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 12
+    },
+    {
+      "page": "ago",
+      "start": 3,
+      "kind": "page 7, wandering 3",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 8
+    },
+    {
+      "page": "both",
+      "start": 0,
+      "kind": "page 8, won",
+      "ticks": 2270,
+      "outcome": "won",
+      "breaks": 0
+    },
+    {
+      "page": "both",
+      "start": 0,
+      "kind": "page 8, wandering 1",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 10
+    },
+    {
+      "page": "both",
+      "start": 1,
+      "kind": "page 8, wandering 2",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 21
+    },
+    {
+      "page": "both",
+      "start": 2,
+      "kind": "page 8, wandering 3",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 24
+    },
+    {
+      "page": "his",
+      "start": 0,
+      "kind": "page 9, won",
+      "ticks": 1356,
+      "outcome": "won",
+      "breaks": 0
+    },
+    {
+      "page": "his",
+      "start": 0,
+      "kind": "page 9, wandering 1",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 8
+    },
+    {
+      "page": "his",
+      "start": 0,
+      "kind": "page 9, wandering 2",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 10
+    },
+    {
+      "page": "his",
+      "start": 0,
+      "kind": "page 9, wandering 3",
+      "ticks": 4800,
+      "outcome": "playing",
+      "breaks": 8
+    },
+    {
+      "page": "stuck",
+      "start": 0,
+      "kind": "exploratory 0",
+      "ticks": 1712,
+      "outcome": "broken",
+      "breaks": 4
+    },
+    {
+      "page": "stuck",
+      "start": 1,
+      "kind": "exploratory 1",
+      "ticks": 1707,
+      "outcome": "playing",
+      "breaks": 1
+    },
+    {
+      "page": "stuck",
+      "start": 2,
+      "kind": "exploratory 2",
+      "ticks": 1753,
+      "outcome": "playing",
+      "breaks": 8
+    },
+    {
+      "page": "stuck",
+      "start": 3,
+      "kind": "exploratory 3",
+      "ticks": 1665,
+      "outcome": "broken",
+      "breaks": 14
+    },
+    {
+      "page": "stuck",
+      "start": 4,
+      "kind": "exploratory 4",
+      "ticks": 1809,
+      "outcome": "playing",
+      "breaks": 5
+    },
+    {
+      "page": "down",
+      "start": 0,
+      "kind": "exploratory 0",
+      "ticks": 1712,
+      "outcome": "playing",
+      "breaks": 1
+    },
+    {
+      "page": "down",
+      "start": 1,
+      "kind": "exploratory 1",
+      "ticks": 1707,
+      "outcome": "playing",
+      "breaks": 4
+    },
+    {
+      "page": "down",
+      "start": 2,
+      "kind": "exploratory 2",
+      "ticks": 1753,
+      "outcome": "playing",
+      "breaks": 3
+    },
+    {
+      "page": "down",
+      "start": 3,
+      "kind": "exploratory 3",
+      "ticks": 1665,
+      "outcome": "playing",
+      "breaks": 3
+    },
+    {
+      "page": "copies",
+      "start": 0,
+      "kind": "exploratory 0",
+      "ticks": 1712,
+      "outcome": "playing",
+      "breaks": 0
+    },
+    {
+      "page": "copies",
+      "start": 1,
+      "kind": "exploratory 1",
+      "ticks": 1707,
+      "outcome": "playing",
+      "breaks": 2
+    },
+    {
+      "page": "copies",
+      "start": 2,
+      "kind": "exploratory 2",
+      "ticks": 1753,
+      "outcome": "playing",
+      "breaks": 1
+    },
+    {
+      "page": "copies",
+      "start": 3,
+      "kind": "exploratory 3",
+      "ticks": 1665,
+      "outcome": "playing",
+      "breaks": 4
+    },
+    {
+      "page": "copies",
+      "start": 4,
+      "kind": "exploratory 4",
+      "ticks": 1809,
+      "outcome": "playing",
+      "breaks": 3
+    },
+    {
+      "page": "ago",
+      "start": 0,
+      "kind": "exploratory 0",
+      "ticks": 1712,
+      "outcome": "playing",
+      "breaks": 7
+    },
+    {
+      "page": "ago",
+      "start": 1,
+      "kind": "exploratory 1",
+      "ticks": 1707,
+      "outcome": "broken",
+      "breaks": 5
+    },
+    {
+      "page": "ago",
+      "start": 2,
+      "kind": "exploratory 2",
+      "ticks": 1753,
+      "outcome": "playing",
+      "breaks": 5
+    },
+    {
+      "page": "ago",
+      "start": 3,
+      "kind": "exploratory 3",
+      "ticks": 1665,
+      "outcome": "playing",
+      "breaks": 4
+    },
+    {
+      "page": "ago",
+      "start": 4,
+      "kind": "exploratory 4",
+      "ticks": 1809,
+      "outcome": "playing",
+      "breaks": 5
+    },
+    {
+      "page": "both",
+      "start": 0,
+      "kind": "exploratory 0",
+      "ticks": 1712,
+      "outcome": "playing",
+      "breaks": 1
+    },
+    {
+      "page": "both",
+      "start": 1,
+      "kind": "exploratory 1",
+      "ticks": 1707,
+      "outcome": "broken",
+      "breaks": 9
+    },
+    {
+      "page": "both",
+      "start": 2,
+      "kind": "exploratory 2",
+      "ticks": 1753,
+      "outcome": "broken",
+      "breaks": 8
+    },
+    {
+      "page": "both",
+      "start": 3,
+      "kind": "exploratory 3",
+      "ticks": 1665,
+      "outcome": "broken",
+      "breaks": 9
+    },
+    {
+      "page": "his",
+      "start": 0,
+      "kind": "exploratory 0",
+      "ticks": 1712,
+      "outcome": "playing",
+      "breaks": 2
+    }
+  ],
+  "wasmBytes": 13884,
+  "wasmSha256": "4ce51007f103d2da2224b931aa619b7a594b95658c4fe71530ae14ea1d0abf32",
+  "executed": {
+    "pageSteps": 125839,
+    "decisions": 2005759,
+    "callbacks": 751114
+  }
+}

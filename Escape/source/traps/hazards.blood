@@ -1,0 +1,68 @@
+// Course hazards. Frame layout: 0 kind, 1..4 placement, 5 time,
+// 6 musical clock, 7/8 body XY, 9 current timestamp or edge, 10 edge start,
+// 11 has edge, 12..16 event queue. Geometry-only mode is a separate operation.
+priv fn ease_unit(a:f64)->f64 { let t=high(0.0,low(1.0,a)); t*t*(3.0-2.0*t) }
+priv fn shutter(t:f64,every:f64,open:f64,phase:f64)->f64 {
+    let beat=60.0/144.0
+    let x=t/beat+phase
+    let remainder=x-std.f64.trunc(x/every)*every
+    let w=remainder+every
+    let a=(w-std.f64.trunc(w/every)*every)*beat
+    if a<0.16 { return ease_unit(a/0.16) }
+    if a<open*beat { return 1.0 }
+    1.0-ease_unit((a-open*beat)/0.16)
+}
+priv fn stamp(s:f64)->f64 {
+    if s<0.2 { return 232.0 }
+    if s<0.2+0.1 { return 232.0*(1.0-sq((s-0.2)/0.1)) }
+    if s<0.2+0.1+0.5 { return 0.0 }
+    232.0*ease_unit((s-(0.2+0.1+0.5))/0.4)
+}
+@export("escape_hazard")
+pub fn escape_hazard(mut b:[f64])->i32 {
+    if b.len()<25 { return -1 }
+    for i in 18..25 { b[i]=0.0 }
+    let k=b[0]
+    let x=b[7]
+    let y=b[8]
+    let a=b[1]
+    let h=b[2]
+    let dt=1.0/120.0
+    if k==0.0 {
+        if y>b[3]-500.0 && hit(x,y,a+8.0,-900.0,h-8.0,b[3]-b[4]-38.0,0.0) { emit(mut b,30.0) }
+    } else if k==1.0 || k==4.0 {
+        if absn(x-a)>620.0 { return 0 }
+        let o=shutter(b[6],b[3],b[4],b[17])
+        if k==4.0 { if o<0.45 { b[19]=h-o*210.0; return 1 }; return 0 }
+        let p=shutter(b[6]-dt,b[3],b[4],b[17])
+        if o<1.0 && p==1.0 { emit(mut b,13.0) }
+        if o<p && o<0.45 && hit(x,y,a+6.0,-900.0,a+34.0,h-o*210.0,3.0) { emit(mut b,33.0) }
+    } else if k==2.0 {
+        let s=elapsed(b[5],b[9])
+        if s<0.0 || s>(0.2+0.1+0.5)+0.75 {
+            if absn(x-a)<=134.0 { b[9]=b[5]; emit(mut b,4.0) }
+        } else {
+            if s>=0.2+0.1 && s-dt<0.2+0.1 { emit(mut b,14.0); emit(mut b,15.0) }
+            if hit(x,y,a-34.0,-900.0,a+34.0,h-stamp(s),3.0) { emit(mut b,34.0) }
+        }
+    } else if k==3.0 {
+        if b[11]==0.0 {
+            if x>=a && x<=h { b[9]=x-400.0; b[10]=b[5]; b[11]=1.0; emit(mut b,16.0) }
+        } else if b[9]<h && elapsed(b[5],b[10])>=0.35 {
+            let speed=if x-b[9]>470.0 { b[3]*1.5 } else { b[3] }
+            let v=low(h,b[9]+speed*dt)
+            if std.f64.floor(v/150.0)!=std.f64.floor(b[9]/150.0) { emit(mut b,17.0) }
+            b[9]=v
+            if x<v+8.0 { emit(mut b,37.0) }
+        }
+    } else if k==5.0 {
+        if hit(x,y,a+4.0,b[3]-34.0,h-4.0,b[3]+4.0,3.0) { return 30 }
+    } else if k==6.0 {
+        let phase=if b[17]!=0.0 { 0.5-0.5*std.f64.cos(2.0*PI*(b[5]/b[17])) } else { 0.0 }
+        let cx=a+b[3]*phase
+        let cy=h+b[4]*phase
+        let r=0.8*b[11]
+        if hit(x,y,cx-r,cy-r,cx+r,cy+r,3.0) { return 32 }
+    } else if k==7.0 && y>a { return 38 }
+    0
+}

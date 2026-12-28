@@ -1,0 +1,4 @@
+Package {
+ name: "escape_things"
+ ffi: Ffi { symbols: ["escape_thing_pieces", "escape_thing_dangers", "escape_thing_meta", "escape_thing_action"], common: Link { ld_flags: ["--export-memory"] } }
+}
